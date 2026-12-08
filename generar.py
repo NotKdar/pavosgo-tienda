@@ -1,4 +1,4 @@
-"""Genera las historias "Tienda de hoy" de Pavos Go Nicaragua (1080x1920, JPG)."""
+"""Genera el carrusel "Tienda de hoy" de Pavos Go Nicaragua (1080x1350, JPG)."""
 import datetime as dt
 import io
 import json
@@ -8,17 +8,19 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parent
 API = "https://fortnite-api.com/v2/shop?language=es-419"
 ZONA = ZoneInfo("America/Managua")
 UTC = dt.timezone.utc
 
-COLUMNAS, FILAS = 4, 6
+ANCHO, ALTO = 1080, 1350    # publicación de feed 4:5
+COLUMNAS, FILAS = 4, 4
+POR_PAGINA = COLUMNAS * FILAS
 SEP = 12
 MARGEN = 34
-ARRIBA, ABAJO = 370, 1710   # zona de la cuadrícula
+ARRIBA, ABAJO = 205, 1275   # zona de la cuadrícula
 PIE = 74                    # alto de la barra de texto de cada casilla
 
 BLANCO = (255, 255, 255)
@@ -111,21 +113,34 @@ def elegir_casillas(datos):
         coleccion = any(c["tipo"] == "lote" for c in grupo)
         con_lote = any(c.get("con_lote") for c in grupo)
         sin_estreno = not any(c["estreno"] for c in grupo)
-        return (sin_estreno, parte_de_hoy < 1, not coleccion, not con_lote, -parte_de_hoy, numero)
+        return (sin_estreno, parte_de_hoy == 0, parte_de_hoy < 1, not coleccion, not con_lote, -parte_de_hoy, numero)
     return [c for numero in sorted(secciones, key=prioridad)
             for c in sorted(secciones[numero], key=lambda c: (c["tipo"] != "lote", c["nombre"]))]
 
 
-def acomodar(casillas):
+def espacios(casillas):
+    return sum(2 if c["tipo"] == "lote" else 1 for c in casillas)
+
+
+def cuantas_paginas(casillas, hoy):
+    """Dos imágenes; una tercera solo si lo que entró hoy no cabe en dos."""
+    if espacios(casillas) <= POR_PAGINA:
+        return 1
+    de_hoy = [c for c in casillas if c["entra"].date() == hoy]
+    return 3 if len(acomodar(de_hoy, 2)) < len(de_hoy) else 2
+
+
+def acomodar(casillas, paginas):
     """Coloca las casillas en la cuadrícula; un lote ocupa dos columnas."""
     ocupado, puestas = set(), []
     for c in casillas:
         ancho = 2 if c["tipo"] == "lote" else 1
-        for fila, col in ((f, k) for f in range(FILAS) for k in range(COLUMNAS - ancho + 1)):
-            celdas = {(fila, col + i) for i in range(ancho)}
+        for pag, fila, col in ((p, f, k) for p in range(paginas) for f in range(FILAS)
+                               for k in range(COLUMNAS - ancho + 1)):
+            celdas = {(pag, fila, col + i) for i in range(ancho)}
             if not celdas & ocupado:
                 ocupado |= celdas
-                puestas.append((c, fila, col, ancho))
+                puestas.append((c, pag, fila, col, ancho))
                 break
     return puestas
 
@@ -151,7 +166,7 @@ def capa(base, dibujar):
 
 
 def fondo():
-    img = Image.new("RGBA", (1080, 1920), FONDO + (255,))
+    img = Image.new("RGBA", (ANCHO, ALTO), FONDO + (255,))
     capa(img, lambda d: d.ellipse((380, 380, 1560, 1560), fill=(42, 18, 51, 255)))
 
     franja = Image.new("RGBA", (1400, 210), (34, 34, 34, 255))
@@ -162,21 +177,10 @@ def fondo():
 
     def puntos(d):
         for x in range(576, 1080, 32):
-            for y in range(16, 440, 32):
+            for y in range(16, 200, 32):
                 d.ellipse((x - 3, y - 3, x + 3, y + 3), fill=BLANCO + (31,))
     capa(img, puntos)
 
-    # "PAVOS GO" fantasma: solo el contorno
-    fuente = bebas(330)
-    contorno = Image.new("L", img.size, 0)
-    relleno = Image.new("L", img.size, 0)
-    ImageDraw.Draw(contorno).text((30, 1730), "PAVOS GO", font=fuente, fill=255,
-                                  stroke_width=3, stroke_fill=255)
-    ImageDraw.Draw(relleno).text((30, 1730), "PAVOS GO", font=fuente, fill=255)
-    borde = ImageChops.subtract(contorno, relleno).point(lambda v: v * 26 // 255)
-    fantasma = Image.new("RGBA", img.size, BLANCO + (0,))
-    fantasma.putalpha(borde)
-    img.alpha_composite(fantasma)
     return img
 
 
@@ -242,13 +246,6 @@ def casilla(img, c, x, y, ancho, alto, foto):
     detalle, fuente = ajustar(d, detalle, "Medium", 16, 13, libre)
     d.text((x + 10, arriba + 61), detalle, font=fuente, fill=BLANCO, anchor="lm")
 
-    if es_lote and c["normal"] > c["precio"]:
-        texto = f"-{miles(c['normal'] - c['precio'])} PAVOS"
-        fuente = bebas(30)
-        largo = round(d.textlength(texto, font=fuente))
-        d.rectangle((x + 8, y + 8, x + 24 + largo, y + 44), fill=BLANCO)
-        d.text((x + 16, y + 27), texto, font=fuente, fill=MORADO, anchor="lm")
-
 
 def logo(tam):
     marca = Image.open(RAIZ / "marca" / "logo.jpg").convert("RGBA").resize((tam, tam), Image.LANCZOS)
@@ -258,23 +255,37 @@ def logo(tam):
     return marca
 
 
-def historia(dia, puestas, fotos):
+def pagina(dia, puestas, fotos, numero, total):
     img = fondo()
-    img.alpha_composite(logo(180), (MARGEN, 150))
+    img.alpha_composite(logo(140), (MARGEN, 36))
     d = ImageDraw.Draw(img)
-    titulo = bebas(138)
-    d.text((240, 132), "TIENDA ", font=titulo, fill=BLANCO)
-    d.text((240 + d.textlength("TIENDA ", font=titulo), 132), "DE HOY", font=titulo, fill=MORADO)
-    d.text((242, 278), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(66), fill=BLANCO)
+    titulo = bebas(112)
+    d.text((196, 30), "TIENDA ", font=titulo, fill=BLANCO)
+    d.text((196 + d.textlength("TIENDA ", font=titulo), 30), "DE HOY", font=titulo, fill=MORADO)
+    d.text((198, 132), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(52), fill=BLANCO)
 
-    ancho_col = (1080 - 2 * MARGEN - (COLUMNAS - 1) * SEP) // COLUMNAS
+    ancho_col = (ANCHO - 2 * MARGEN - (COLUMNAS - 1) * SEP) // COLUMNAS
     alto = (ABAJO - ARRIBA - (FILAS - 1) * SEP) // FILAS
-    for c, fila, col, span in puestas:
-        casilla(img, c, MARGEN + col * (ancho_col + SEP), ARRIBA + fila * (alto + SEP),
-                span * ancho_col + (span - 1) * SEP, alto, fotos[c["imagen"]])
-    d.text((540, 1750), "@pavosgonicaragua · Pedí la tuya por mensaje",
-           font=inter(30, "SemiBold"), fill=BLANCO, anchor="mm")
+    for c, pag, fila, col, span in puestas:
+        if pag == numero:
+            casilla(img, c, MARGEN + col * (ancho_col + SEP), ARRIBA + fila * (alto + SEP),
+                    span * ancho_col + (span - 1) * SEP, alto, fotos[c["imagen"]])
+    pie = "@pavosgonicaragua · Pedí la tuya por mensaje"
+    if total > 1:
+        pie += f" · {numero + 1}/{total}"
+    d.text((ANCHO // 2, 1312), pie, font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
     return img.convert("RGB")
+
+
+def texto_publicacion(dia):
+    return (
+        f"🛒 Tienda de Fortnite · {dia.day} de {MESES[dia.month - 1]}\n\n"
+        "¿Cuál te llevás? Escribinos por mensaje.\n"
+        "⚡ Entrega en menos de 24 hrs\n"
+        "💳 PayPal, transferencia o depósito\n"
+        "⏳ En tu primera compra hay una espera de 48 hrs por regla del juego\n\n"
+        "#fortnite #fortnitenicaragua #tiendafortnite #pavos #nicaragua"
+    )
 
 
 def descargar_foto(url):
@@ -288,10 +299,14 @@ def descargar_foto(url):
 def main():
     datos = descargar_tienda()
     dia = fecha(datos["date"]).date()
+    casillas = elegir_casillas(datos)
+    paginas = cuantas_paginas(casillas, dia)
+    print("En la tienda:", len(casillas), "casillas; de hoy:",
+          sum(c["entra"].date() == dia for c in casillas), "; imágenes:", paginas)
     fotos, disponibles = {}, []
-    for c in elegir_casillas(datos):
+    for c in casillas:
         # Descargar solo hasta llenar la cuadrícula
-        if len(acomodar(disponibles + [c])) == len(acomodar(disponibles)):
+        if len(acomodar(disponibles + [c], paginas)) == len(disponibles):
             continue
         try:
             fotos[c["imagen"]] = descargar_foto(c["imagen"])
@@ -301,12 +316,16 @@ def main():
     if not disponibles:
         sys.exit("No hay skins con imagen. No se genera nada.")
 
-    carpeta = RAIZ / "historias" / dia.isoformat()
+    carpeta = RAIZ / "publicaciones" / dia.isoformat()
     carpeta.mkdir(parents=True, exist_ok=True)
     for viejo in carpeta.glob("*.jpg"):
         viejo.unlink()
-    historia(dia, acomodar(disponibles), fotos).save(carpeta / "1.jpg", quality=92)
-    print("Creada", (carpeta / "1.jpg").relative_to(RAIZ), "con", len(disponibles), "casillas")
+    puestas = acomodar(disponibles, paginas)
+    total = 1 + max(p for _, p, _, _, _ in puestas)
+    for n in range(total):
+        pagina(dia, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
+        print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
+    (carpeta / "texto.txt").write_text(texto_publicacion(dia), encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
     (carpeta / "datos.json").write_text(

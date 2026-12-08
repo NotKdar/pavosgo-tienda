@@ -1,4 +1,4 @@
-"""Publica como historias de Instagram las imágenes más recientes (API oficial de Meta)."""
+"""Publica la tienda de hoy en el feed de Instagram (API oficial de Meta)."""
 import datetime as dt
 import json
 import os
@@ -21,6 +21,17 @@ def pedir(metodo, ruta, token, **kwargs):
     return r.json()
 
 
+def esperar(contenedor, token):
+    for _ in range(30):
+        estado = pedir("GET", contenedor, token, params={"fields": "status_code"})
+        if estado.get("status_code") == "FINISHED":
+            return
+        if estado.get("status_code") in ("ERROR", "EXPIRED"):
+            sys.exit(f"Instagram no aceptó la imagen: {estado}")
+        time.sleep(5)
+    sys.exit("Instagram tardó demasiado en procesar.")
+
+
 def main():
     token = os.environ.get("IG_TOKEN", "").strip()
     if not token:
@@ -28,7 +39,7 @@ def main():
         return
     base = os.environ["BASE_URL"].rstrip("/")  # URL pública del commit actual
 
-    carpeta = RAIZ / "historias" / dt.datetime.now(dt.timezone.utc).date().isoformat()
+    carpeta = RAIZ / "publicaciones" / dt.datetime.now(dt.timezone.utc).date().isoformat()
     imagenes = sorted(carpeta.glob("*.jpg"))
     if not imagenes:
         sys.exit("No hay imágenes de la tienda de hoy.")
@@ -38,27 +49,26 @@ def main():
         sys.exit(f"El permiso es de otra cuenta ({yo['username']}). No se publica.")
 
     registro = carpeta / "publicado.json"
-    hechas = json.loads(registro.read_text()) if registro.exists() else {}
-    for imagen in imagenes:
-        if imagen.name in hechas:
-            print(imagen.name, "ya estaba publicada.")
-            continue
-        url = f"{base}/{imagen.relative_to(RAIZ).as_posix()}"
-        contenedor = pedir("POST", f"{yo['user_id']}/media", token,
-                           data={"image_url": url, "media_type": "STORIES"})["id"]
-        for _ in range(30):
-            estado = pedir("GET", contenedor, token, params={"fields": "status_code"})
-            if estado.get("status_code") == "FINISHED":
-                break
-            if estado.get("status_code") in ("ERROR", "EXPIRED"):
-                sys.exit(f"Instagram no aceptó {imagen.name}: {estado}")
-            time.sleep(5)
-        else:
-            sys.exit(f"Instagram tardó demasiado con {imagen.name}.")
-        hechas[imagen.name] = pedir("POST", f"{yo['user_id']}/media_publish", token,
-                                    data={"creation_id": contenedor})["id"]
-        registro.write_text(json.dumps(hechas, indent=2))
-        print("Publicada", imagen.name)
+    if registro.exists():
+        print("La tienda de hoy ya estaba publicada.")
+        return
+    texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
+    urls = [f"{base}/{i.relative_to(RAIZ).as_posix()}" for i in imagenes]
+    usuario = yo["user_id"]
+
+    def contenedor(**datos):
+        nuevo = pedir("POST", f"{usuario}/media", token, data=datos)["id"]
+        esperar(nuevo, token)
+        return nuevo
+
+    if len(urls) == 1:
+        final = contenedor(image_url=urls[0], caption=texto)
+    else:
+        hijos = [contenedor(image_url=u, is_carousel_item="true") for u in urls]
+        final = contenedor(media_type="CAROUSEL", children=",".join(hijos), caption=texto)
+    publicada = pedir("POST", f"{usuario}/media_publish", token, data={"creation_id": final})["id"]
+    registro.write_text(json.dumps({"id": publicada}, indent=2))
+    print("Publicada la tienda con", len(urls), "imágenes.")
 
 
 if __name__ == "__main__":
