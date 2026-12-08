@@ -95,16 +95,19 @@ def elegir_casillas(datos):
         suelta["con_lote"] = min(mayores) if mayores else None
         casillas.append(suelta)
 
-    # Cada sección sale junta. Primero las que traen algo de hoy y, entre ellas,
-    # las colecciones (las que venden un lote de varias skins).
+    # Cada sección sale junta. Primero las secciones que cambiaron completas hoy;
+    # entre ellas, las que venden lote de varias skins (colecciones), después las
+    # que tienen lote de una skin, y al final el resto.
     secciones = {}
     for c in casillas:
         secciones.setdefault(c["seccion"], []).append(c)
 
     def prioridad(numero):
         grupo = secciones[numero]
-        dias = min((hoy - c["entra"].date()).days for c in grupo)
-        return (dias, not any(c["tipo"] == "lote" for c in grupo), numero)
+        parte_de_hoy = sum(c["entra"].date() == hoy for c in grupo) / len(grupo)
+        coleccion = any(c["tipo"] == "lote" for c in grupo)
+        con_lote = any(c.get("con_lote") for c in grupo)
+        return (parte_de_hoy < 1, not coleccion, not con_lote, -parte_de_hoy, numero)
     return [c for numero in sorted(secciones, key=prioridad)
             for c in sorted(secciones[numero], key=lambda c: (c["tipo"] != "lote", c["nombre"]))]
 
