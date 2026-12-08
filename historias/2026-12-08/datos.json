@@ -1,5 +1,6 @@
 [
   {
+    "estreno": false,
     "precio": 3500,
     "normal": 7200,
     "sale": "2026-12-11T23:59:59.999000+00:00",
@@ -15,6 +16,7 @@
     ]
   },
   {
+    "estreno": false,
     "precio": 1800,
     "normal": 1800,
     "sale": "2026-12-11T23:59:59.999000+00:00",
@@ -26,6 +28,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-11T23:59:59.999000+00:00",
@@ -37,6 +40,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-11T23:59:59.999000+00:00",
@@ -48,6 +52,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 4000,
     "normal": 10800,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -65,6 +70,7 @@
     ]
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -76,6 +82,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -87,6 +94,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -98,6 +106,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -109,6 +118,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -120,6 +130,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1800,
     "normal": 1800,
     "sale": "2026-12-10T23:59:59.999000+00:00",
@@ -131,6 +142,7 @@
     "con_lote": 2800
   },
   {
+    "estreno": false,
     "precio": 1200,
     "normal": 1200,
     "sale": "2026-12-14T23:59:59.999000+00:00",
@@ -142,6 +154,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 2000,
     "normal": 2000,
     "sale": "2026-12-14T23:59:59.999000+00:00",
@@ -153,6 +166,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-14T23:59:59.999000+00:00",
@@ -164,6 +178,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-14T23:59:59.999000+00:00",
@@ -175,6 +190,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 800,
     "normal": 800,
     "sale": "2026-12-14T23:59:59.999000+00:00",
@@ -186,6 +202,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 800,
     "normal": 800,
     "sale": "2026-12-14T23:59:59.999000+00:00",
@@ -197,6 +214,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 1800,
     "normal": 1800,
     "sale": "2026-12-10T23:59:59.999000+00:00",
@@ -208,6 +226,7 @@
     "con_lote": null
   },
   {
+    "estreno": false,
     "precio": 2800,
     "normal": 5300,
     "sale": "2026-12-26T23:59:59.999000+00:00",
@@ -222,6 +241,7 @@
     ]
   },
   {
+    "estreno": false,
     "precio": 1800,
     "normal": 1800,
     "sale": "2026-12-26T23:59:59.999000+00:00",
@@ -233,6 +253,7 @@
     "con_lote": 2400
   },
   {
+    "estreno": false,
     "precio": 1500,
     "normal": 1500,
     "sale": "2026-12-26T23:59:59.999000+00:00",
