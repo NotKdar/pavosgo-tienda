@@ -271,8 +271,6 @@ def pagina(dia, puestas, fotos, numero, total):
             casilla(img, c, MARGEN + col * (ancho_col + SEP), ARRIBA + fila * (alto + SEP),
                     span * ancho_col + (span - 1) * SEP, alto, fotos[c["imagen"]])
     pie = "@pavosgonicaragua · Pedí la tuya por mensaje"
-    if total > 1:
-        pie += f" · {numero + 1}/{total}"
     d.text((ANCHO // 2, 1312), pie, font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
     return img.convert("RGB")
 
