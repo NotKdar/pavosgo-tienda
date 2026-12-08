@@ -70,7 +70,9 @@ def elegir_casillas(datos):
         if not items:
             continue
         seccion = (oferta.get("layout") or {}).get("index", 10**6)
-        base = {"precio": oferta["finalPrice"], "normal": oferta["regularPrice"],
+        # Estreno: skin que apareció en el juego ayer u hoy
+        estreno = any(i.get("added") and (hoy - fecha(i["added"]).date()).days <= 1 for i in items)
+        base = {"estreno": estreno, "precio": oferta["finalPrice"], "normal": oferta["regularPrice"],
                 "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"]),
                 "seccion": seccion}
         if len(items) > 1:
@@ -95,7 +97,8 @@ def elegir_casillas(datos):
         suelta["con_lote"] = min(mayores) if mayores else None
         casillas.append(suelta)
 
-    # Cada sección sale junta. Primero las secciones que cambiaron completas hoy;
+    # Cada sección sale junta. Primero las que traen estrenos, después las que
+    # cambiaron completas hoy;
     # entre ellas, las que venden lote de varias skins (colecciones), después las
     # que tienen lote de una skin, y al final el resto.
     secciones = {}
@@ -107,7 +110,8 @@ def elegir_casillas(datos):
         parte_de_hoy = sum(c["entra"].date() == hoy for c in grupo) / len(grupo)
         coleccion = any(c["tipo"] == "lote" for c in grupo)
         con_lote = any(c.get("con_lote") for c in grupo)
-        return (parte_de_hoy < 1, not coleccion, not con_lote, -parte_de_hoy, numero)
+        sin_estreno = not any(c["estreno"] for c in grupo)
+        return (sin_estreno, parte_de_hoy < 1, not coleccion, not con_lote, -parte_de_hoy, numero)
     return [c for numero in sorted(secciones, key=prioridad)
             for c in sorted(secciones[numero], key=lambda c: (c["tipo"] != "lote", c["nombre"]))]
 
