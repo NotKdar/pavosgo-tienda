@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 RAIZ = Path(__file__).resolve().parent
-API = "https://graph.instagram.com"
+API = "https://graph.facebook.com"
 CUENTA = "pavosgonicaragua"
 
 
@@ -32,6 +32,17 @@ def esperar(contenedor, token):
     sys.exit("Instagram tardó demasiado en procesar.")
 
 
+def buscar_cuenta(token):
+    """ID de la cuenta de Instagram enlazada a una página que el permiso puede ver."""
+    paginas = pedir("GET", "me/accounts", token,
+                    params={"fields": "instagram_business_account{id,username}", "limit": 100})
+    for pagina in paginas.get("data", []):
+        cuenta = pagina.get("instagram_business_account") or {}
+        if cuenta.get("username") == CUENTA:
+            return cuenta["id"]
+    sys.exit(f"El permiso no ve la cuenta @{CUENTA} en ninguna página. No se publica.")
+
+
 def main():
     token = os.environ.get("IG_TOKEN", "").strip()
     if not token:
@@ -44,9 +55,7 @@ def main():
     if not imagenes:
         sys.exit("No hay imágenes de la tienda de hoy.")
 
-    yo = pedir("GET", "me", token, params={"fields": "user_id,username"})
-    if yo["username"] != CUENTA:
-        sys.exit(f"El permiso es de otra cuenta ({yo['username']}). No se publica.")
+    usuario = buscar_cuenta(token)
 
     registro = carpeta / "publicado.json"
     if registro.exists():
@@ -54,7 +63,6 @@ def main():
         return
     texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
     urls = [f"{base}/{i.relative_to(RAIZ).as_posix()}" for i in imagenes]
-    usuario = yo["user_id"]
 
     def contenedor(**datos):
         nuevo = pedir("POST", f"{usuario}/media", token, data=datos)["id"]
