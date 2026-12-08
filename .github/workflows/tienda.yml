@@ -1,0 +1,54 @@
+name: Tienda diaria
+
+on:
+  schedule:
+    - cron: "12 0 * * *"   # 6:12 p. m. en Managua
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar en Instagram"
+        type: boolean
+        default: false
+  push:
+    branches: [generador]  # pruebas: genera imágenes, nunca publica
+    paths: ["generar.py", ".github/workflows/tienda.yml", "requirements.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tienda
+  cancel-in-progress: false
+
+jobs:
+  tienda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Generar historias
+        run: python generar.py
+      - name: Guardar imágenes
+        run: |
+          git config user.name "tienda-bot"
+          git config user.email "tienda-bot@users.noreply.github.com"
+          git add historias
+          git diff --cached --quiet || git commit -m "Tienda $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Publicar en Instagram
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          export BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
+          python publicar.py
+      - name: Registrar lo publicado
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          git add historias
+          git diff --cached --quiet || (git commit -m "Registro de publicación" && git pull --rebase && git push)
