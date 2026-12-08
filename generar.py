@@ -157,7 +157,10 @@ def recortar(imagen, ancho, alto):
                             max(1, round(imagen.height * escala))), Image.LANCZOS)
     lienzo = Image.new("RGBA", (ancho, alto), (38, 38, 38, 255))
     capa_img = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
-    capa_img.paste(imagen, ((ancho - imagen.width) // 2, max(0, (alto - imagen.height) // 2)))
+    # Centrar por donde está el cuerpo, no por el borde de la imagen
+    columnas = list(imagen.getchannel("A").resize((imagen.width, 1), Image.BOX).getdata())
+    centro = sum(x * v for x, v in enumerate(columnas)) / (sum(columnas) or 1)
+    capa_img.paste(imagen, (round(ancho / 2 - centro), max(0, (alto - imagen.height) // 2)))
     lienzo.alpha_composite(capa_img)
     return lienzo
 
