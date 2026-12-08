@@ -1,0 +1,74 @@
+[
+  {
+    "nombre": "SypherPK",
+    "suelto": 1800,
+    "lote": 2800,
+    "sale": "2026-12-10T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 11,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_headset/featured.png"
+  },
+  {
+    "nombre": "Frozono",
+    "suelto": null,
+    "lote": 1800,
+    "sale": "2026-12-11T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 12,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_satincheddar/featured.png"
+  },
+  {
+    "nombre": "Mr. Increíble",
+    "suelto": 1500,
+    "lote": 3500,
+    "sale": "2026-12-11T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 12,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_citrusspoon/featured.png"
+  },
+  {
+    "nombre": "Mrs. Increíble",
+    "suelto": 1500,
+    "lote": 3500,
+    "sale": "2026-12-11T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 12,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_nutmegmayo/featured.png"
+  },
+  {
+    "nombre": "Barricada",
+    "suelto": 1200,
+    "lote": 1500,
+    "sale": "2026-12-12T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 18,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_rankedphantom/featured.png"
+  },
+  {
+    "nombre": "Ione punk lunar",
+    "suelto": 800,
+    "lote": 1100,
+    "sale": "2026-12-09T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 18,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_meekcrow/featured.png"
+  },
+  {
+    "nombre": "Lucien West",
+    "suelto": 1200,
+    "lote": 1700,
+    "sale": "2026-12-09T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 18,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_sparrow/featured.png"
+  },
+  {
+    "nombre": "Cirujana de campo",
+    "suelto": 1500,
+    "lote": 2000,
+    "sale": "2026-12-10T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "orden": 28,
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_216_athena_commando_f_medic/featured.png"
+  }
+]
