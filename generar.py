@@ -15,20 +15,17 @@ API = "https://fortnite-api.com/v2/shop?language=es-419"
 ZONA = ZoneInfo("America/Managua")
 UTC = dt.timezone.utc
 
-HISTORIAS = 2
-POR_HISTORIA = 4
+COLUMNAS, FILAS = 4, 6
+SEP = 12
+MARGEN = 34
+ARRIBA, ABAJO = 370, 1710   # zona de la cuadrícula
+PIE = 74                    # alto de la barra de texto de cada casilla
 
 BLANCO = (255, 255, 255)
 MORADO = (169, 38, 184)
 FONDO = (26, 26, 26)
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-# (x, y, ancho, alto) de cada tarjeta, igual que en el diseño del canvas
-TARJETAS = [(31, 578, 464, 462), (552, 700, 464, 481),
-            (31, 1100, 464, 494), (552, 1282, 464, 503)]
-BARRA = 112
-
-
 def fecha(texto):
     return dt.datetime.fromisoformat(texto.replace("Z", "+00:00"))
 
@@ -46,51 +43,76 @@ def descargar_tienda():
     sys.exit("La API no actualizó la tienda. No se genera nada.")
 
 
-def url_imagen(item, oferta):
-    imagenes = item.get("images") or {}
+def render(oferta):
     renders = (oferta.get("newDisplayAsset") or {}).get("renderImages") or []
-    return (imagenes.get("featured") or (renders[0]["image"] if renders else None)
-            or imagenes.get("icon"))
+    return renders[0]["image"] if renders else None
 
 
-def elegir_skins(datos):
-    """Junta precio suelto y precio de lote por skin, y las ordena.
+def disfraces(oferta):
+    """Skins incluidas en una oferta, sin repetir por nombre."""
+    vistos = {}
+    for item in oferta.get("brItems") or []:
+        if (item.get("type") or {}).get("value") == "outfit":
+            vistos.setdefault(item["name"], item)
+    return list(vistos.values())
 
-    Orden: primero las que entraron hoy, después las que tienen lote,
-    y dentro de cada grupo el orden en que aparecen en la tienda.
+
+def elegir_casillas(datos):
+    """Arma las casillas: skins sueltas y lotes que traen dos o más skins.
+
+    El precio de una skin es la oferta más barata que la trae sola (aunque venga
+    con accesorios). Orden: lo que entró hoy primero, agrupado por sección.
     """
-    skins = {}
-    for oferta in datos["entries"]:
-        es_lote = bool(oferta.get("bundle"))
-        for item in oferta.get("brItems") or []:
-            if (item.get("type") or {}).get("value") != "outfit":
-                continue
-            s = skins.setdefault(item["id"], {
-                "nombre": item["name"], "suelto": None, "lote": None,
-                "sale": None, "entra": None, "orden": 10**6, "imagen": None})
-            clave = "lote" if es_lote else "suelto"
-            precio = oferta["finalPrice"]
-            if s[clave] is None or precio < s[clave]:
-                s[clave] = precio
-            # La fecha de salida del precio suelto manda sobre la del lote
-            if not es_lote or s["sale"] is None:
-                s["sale"] = fecha(oferta["outDate"])
-            entra = fecha(oferta["inDate"])
-            s["entra"] = max(entra, s["entra"] or entra)
-            layout = oferta.get("layout") or {}
-            s["orden"] = min(s["orden"], layout.get("index", 10**6))
-            s["imagen"] = s["imagen"] or url_imagen(item, oferta)
-
     hoy = fecha(datos["date"]).date()
-    lista = sorted(
-        (s for s in skins.values() if s["imagen"]),
-        key=lambda s: (s["entra"].date() != hoy, s["lote"] is None, s["orden"], s["nombre"]))
-    vistos, unicas = set(), []
-    for s in lista:
-        if s["nombre"] not in vistos:
-            vistos.add(s["nombre"])
-            unicas.append(s)
-    return unicas[: HISTORIAS * POR_HISTORIA]
+    skins, lotes = {}, {}
+    for oferta in datos["entries"]:
+        items = disfraces(oferta)
+        if not items:
+            continue
+        seccion = (oferta.get("layout") or {}).get("index", 10**6)
+        base = {"precio": oferta["finalPrice"], "normal": oferta["regularPrice"],
+                "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"]),
+                "seccion": seccion}
+        if len(items) > 1:
+            nombre = (oferta.get("bundle") or {}).get("name") or " + ".join(i["name"] for i in items)
+            imagen = (oferta.get("bundle") or {}).get("image") or render(oferta)
+            if imagen:
+                lotes[nombre] = {**base, "tipo": "lote", "nombre": nombre, "imagen": imagen,
+                                 "trae": [i["name"] for i in items]}
+            continue
+        item = items[0]
+        imagenes = item.get("images") or {}
+        imagen = imagenes.get("featured") or render(oferta) or imagenes.get("icon")
+        if imagen:
+            skins.setdefault(item["name"], []).append(
+                {**base, "tipo": "skin", "nombre": item["name"], "imagen": imagen})
+
+    casillas = list(lotes.values())
+    for ofertas in skins.values():
+        ofertas.sort(key=lambda o: o["precio"])
+        suelta = dict(ofertas[0])
+        mayores = [o["precio"] for o in ofertas[1:] if o["precio"] > suelta["precio"]]
+        suelta["con_lote"] = min(mayores) if mayores else None
+        casillas.append(suelta)
+
+    def prioridad(c):
+        dias = (hoy - c["entra"].date()).days
+        return (dias, c["seccion"], c["tipo"] != "lote", c["nombre"])
+    return sorted(casillas, key=prioridad)
+
+
+def acomodar(casillas):
+    """Coloca las casillas en la cuadrícula; un lote ocupa dos columnas."""
+    ocupado, puestas = set(), []
+    for c in casillas:
+        ancho = 2 if c["tipo"] == "lote" else 1
+        for fila, col in ((f, k) for f in range(FILAS) for k in range(COLUMNAS - ancho + 1)):
+            celdas = {(fila, col + i) for i in range(ancho)}
+            if not celdas & ocupado:
+                ocupado |= celdas
+                puestas.append((c, fila, col, ancho))
+                break
+    return puestas
 
 
 def bebas(tam):
@@ -144,70 +166,100 @@ def fondo():
     return img
 
 
-def recortar(imagen, ancho, alto):
-    """Quita el margen transparente y encuadra al personaje desde la cabeza."""
+def degradado(ancho, alto):
+    columna = Image.new("RGBA", (1, alto))
+    for y in range(alto):
+        t = y / max(1, alto - 1)
+        columna.putpixel((0, y), tuple(round(a + (b - a) * t) for a, b in
+                                       zip((38, 38, 38), (74, 28, 86))) + (255,))
+    return columna.resize((ancho, alto))
+
+
+def recortar(imagen, ancho, alto, visible):
+    """Encuadra desde la cabeza mostrando al menos la fracción `visible`."""
     imagen = imagen.convert("RGBA")
     caja = imagen.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
     if caja:
         imagen = imagen.crop(caja)
     cubrir = max(ancho / imagen.width, alto / imagen.height)
-    # Mostrar al menos el 70 % de arriba del personaje
-    escala = min(cubrir, alto / (imagen.height * 0.70))
+    escala = min(cubrir, alto / (imagen.height * visible))
     imagen = imagen.resize((max(1, round(imagen.width * escala)),
                             max(1, round(imagen.height * escala))), Image.LANCZOS)
-    lienzo = Image.new("RGBA", (ancho, alto), (38, 38, 38, 255))
-    capa_img = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
     # Centrar por donde está el cuerpo, no por el borde de la imagen
     columnas = list(imagen.getchannel("A").resize((imagen.width, 1), Image.BOX).getdata())
     centro = sum(x * v for x, v in enumerate(columnas)) / (sum(columnas) or 1)
-    capa_img.paste(imagen, (round(ancho / 2 - centro), max(0, (alto - imagen.height) // 2)))
+    x = round(ancho / 2 - centro)
+    if imagen.width >= ancho:
+        x = min(0, max(ancho - imagen.width, x))
+    capa_img = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+    capa_img.paste(imagen, (x, max(0, (alto - imagen.height) // 2)))
+    lienzo = degradado(ancho, alto)
     lienzo.alpha_composite(capa_img)
     return lienzo
 
 
-def tarjeta(img, caja, skin, foto):
-    x, y, ancho, alto = caja
-    img.paste(recortar(foto, ancho, alto - BARRA), (x, y))
-    d = ImageDraw.Draw(img)
-    arriba = y + alto - BARRA
-    d.rectangle((x, arriba, x + ancho - 1, y + alto - 1), fill=MORADO)
-
-    precio = skin["suelto"] or skin["lote"]
-    texto_precio = f"{miles(precio)} pavos"
-    tam = 28
-    libre = ancho - 40 - 16
-    while tam > 18 and d.textlength(skin["nombre"], font=inter(tam, "Bold")) \
-            + d.textlength(texto_precio, font=inter(tam, "Bold")) > libre:
+def ajustar(d, texto, peso, tam, minimo, ancho):
+    """Achica la letra y, si no alcanza, recorta el texto."""
+    while tam > minimo and d.textlength(texto, font=inter(tam, peso)) > ancho:
         tam -= 1
-    fuente = inter(tam, "Bold")
-    nombre = skin["nombre"]
-    while len(nombre) > 4 and d.textlength(nombre, font=fuente) \
-            + d.textlength(texto_precio, font=fuente) > libre:
-        nombre = nombre.rstrip("…")[:-1].rstrip() + "…"
-    d.text((x + 20, arriba + 42), nombre, font=fuente, fill=BLANCO, anchor="lm")
-    d.text((x + ancho - 20, arriba + 42), texto_precio, font=fuente, fill=BLANCO, anchor="rm")
-
-    salida = skin["sale"].astimezone(ZONA)
-    sale = f"Sale el {salida.day} {MESES[salida.month - 1][:3]}"
-    if skin["suelto"] is None:
-        detalle = f"Solo en lote · {sale}"
-    elif skin["lote"] is not None:
-        detalle = f"Lote: {miles(skin['lote'])} pavos · {sale}"
-    else:
-        detalle = sale
-    d.text((x + 20, arriba + 80), detalle, font=inter(22, "Medium"), fill=BLANCO, anchor="lm")
+    fuente = inter(tam, peso)
+    while len(texto) > 4 and d.textlength(texto, font=fuente) > ancho:
+        texto = texto.rstrip("…")[:-1].rstrip() + "…"
+    return texto, fuente
 
 
-def historia(dia, grupo):
-    """grupo: lista de (skin, foto)."""
-    img = fondo()
+def casilla(img, c, x, y, ancho, alto, foto):
+    es_lote = c["tipo"] == "lote"
+    img.paste(recortar(foto, ancho, alto - PIE, 0.85 if es_lote else 0.68), (x, y))
     d = ImageDraw.Draw(img)
-    d.text((64, 78), "TIENDA", font=bebas(150), fill=BLANCO)
-    d.text((64, 231), "DE HOY", font=bebas(150), fill=MORADO)
-    d.text((552, 223), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(84), fill=BLANCO)
-    d.text((1016, 600), "@pavosgonicaragua", font=inter(24, "Regular"), fill=BLANCO, anchor="ra")
-    for caja, (skin, foto) in zip(TARJETAS, grupo):
-        tarjeta(img, caja, skin, foto)
+    arriba = y + alto - PIE
+    d.rectangle((x, arriba, x + ancho - 1, y + alto - 1), fill=MORADO)
+    libre = ancho - 20
+
+    nombre, fuente = ajustar(d, c["nombre"], "SemiBold", 20, 15, libre)
+    d.text((x + 10, arriba + 15), nombre, font=fuente, fill=BLANCO, anchor="lm")
+    precio = f"{miles(c['precio'])} pavos"
+    d.text((x + 10, arriba + 38), precio, font=inter(25, "ExtraBold"), fill=BLANCO, anchor="lm")
+
+    salida = c["sale"].astimezone(ZONA)
+    detalle = f"Sale {salida.day} {MESES[salida.month - 1][:3]}"
+    if not es_lote and c["con_lote"]:
+        detalle = f"Lote {miles(c['con_lote'])} · {detalle}"
+    detalle, fuente = ajustar(d, detalle, "Medium", 16, 13, libre)
+    d.text((x + 10, arriba + 61), detalle, font=fuente, fill=BLANCO, anchor="lm")
+
+    if es_lote and c["normal"] > c["precio"]:
+        texto = f"-{miles(c['normal'] - c['precio'])} PAVOS"
+        fuente = bebas(30)
+        largo = round(d.textlength(texto, font=fuente))
+        d.rectangle((x + 8, y + 8, x + 24 + largo, y + 44), fill=BLANCO)
+        d.text((x + 16, y + 27), texto, font=fuente, fill=MORADO, anchor="lm")
+
+
+def logo(tam):
+    marca = Image.open(RAIZ / "marca" / "logo.jpg").convert("RGBA").resize((tam, tam), Image.LANCZOS)
+    mascara = Image.new("L", (tam * 4, tam * 4), 0)
+    ImageDraw.Draw(mascara).ellipse((0, 0, tam * 4 - 1, tam * 4 - 1), fill=255)
+    marca.putalpha(mascara.resize((tam, tam), Image.LANCZOS))
+    return marca
+
+
+def historia(dia, puestas, fotos):
+    img = fondo()
+    img.alpha_composite(logo(180), (MARGEN, 150))
+    d = ImageDraw.Draw(img)
+    titulo = bebas(138)
+    d.text((240, 140), "TIENDA ", font=titulo, fill=BLANCO)
+    d.text((240 + d.textlength("TIENDA ", font=titulo), 140), "DE HOY", font=titulo, fill=MORADO)
+    d.text((242, 268), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(66), fill=BLANCO)
+
+    ancho_col = (1080 - 2 * MARGEN - (COLUMNAS - 1) * SEP) // COLUMNAS
+    alto = (ABAJO - ARRIBA - (FILAS - 1) * SEP) // FILAS
+    for c, fila, col, span in puestas:
+        casilla(img, c, MARGEN + col * (ancho_col + SEP), ARRIBA + fila * (alto + SEP),
+                span * ancho_col + (span - 1) * SEP, alto, fotos[c["imagen"]])
+    d.text((540, 1750), "@pavosgonicaragua · Pedí la tuya por mensaje",
+           font=inter(30, "SemiBold"), fill=BLANCO, anchor="mm")
     return img.convert("RGB")
 
 
@@ -222,25 +274,27 @@ def descargar_foto(url):
 def main():
     datos = descargar_tienda()
     dia = fecha(datos["date"]).date()
-    listas = []
-    for skin in elegir_skins(datos):
+    fotos, disponibles = {}, []
+    for c in elegir_casillas(datos):
+        # Descargar solo hasta llenar la cuadrícula
+        if len(acomodar(disponibles + [c])) == len(acomodar(disponibles)):
+            continue
         try:
-            listas.append((skin, descargar_foto(skin["imagen"])))
+            fotos[c["imagen"]] = descargar_foto(c["imagen"])
+            disponibles.append(c)
         except Exception as error:
-            print(f"Sin imagen para {skin['nombre']}: {error}")
-    if not listas:
+            print(f"Sin imagen para {c['nombre']}: {error}")
+    if not disponibles:
         sys.exit("No hay skins con imagen. No se genera nada.")
 
     carpeta = RAIZ / "historias" / dia.isoformat()
     carpeta.mkdir(parents=True, exist_ok=True)
     for viejo in carpeta.glob("*.jpg"):
         viejo.unlink()
-    for i in range(0, len(listas), POR_HISTORIA):
-        ruta = carpeta / f"{i // POR_HISTORIA + 1}.jpg"
-        historia(dia, listas[i:i + POR_HISTORIA]).save(ruta, quality=92)
-        print("Creada", ruta.relative_to(RAIZ))
-    resumen = [{**s, "sale": s["sale"].isoformat(), "entra": s["entra"].isoformat()}
-               for s, _ in listas]
+    historia(dia, acomodar(disponibles), fotos).save(carpeta / "1.jpg", quality=92)
+    print("Creada", (carpeta / "1.jpg").relative_to(RAIZ), "con", len(disponibles), "casillas")
+    resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
+               for c in disponibles]
     (carpeta / "datos.json").write_text(
         json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
 
