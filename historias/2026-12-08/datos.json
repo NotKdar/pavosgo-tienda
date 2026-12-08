@@ -48,122 +48,6 @@
     "con_lote": null
   },
   {
-    "precio": 2300,
-    "normal": 4300,
-    "sale": "2026-12-08T23:59:59.999000+00:00",
-    "entra": "2026-12-06T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "lote",
-    "nombre": "Lote Clan de las nieves",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/be7f1d217f612ca4/renderimage_0.png",
-    "trae": [
-      "Pie nevado",
-      "Ataque nevado"
-    ]
-  },
-  {
-    "precio": 2000,
-    "normal": 5000,
-    "sale": "2026-12-10T23:59:59.999000+00:00",
-    "entra": "2026-12-08T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "lote",
-    "nombre": "Lote Escuadrón de emergencia",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/71053dc975f3e8ca/renderimage_0.png",
-    "trae": [
-      "Cirujana de campo",
-      "Soldado salvavidas"
-    ]
-  },
-  {
-    "precio": 1000,
-    "normal": 1000,
-    "sale": "2026-12-10T23:59:59.999000+00:00",
-    "entra": "2026-12-08T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Aries",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_goatfish/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1500,
-    "normal": 1500,
-    "sale": "2026-12-08T23:59:59.999000+00:00",
-    "entra": "2026-12-06T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Ataque nevado",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_329_athena_commando_f_snowninja/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1500,
-    "normal": 1500,
-    "sale": "2026-12-10T23:59:59.999000+00:00",
-    "entra": "2026-12-08T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Cirujana de campo",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_216_athena_commando_f_medic/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1500,
-    "normal": 1500,
-    "sale": "2026-12-09T23:59:59.999000+00:00",
-    "entra": "2026-12-07T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Patrullero polar",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_640_athena_commando_m_tacticalbear/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1500,
-    "normal": 1500,
-    "sale": "2026-12-08T23:59:59.999000+00:00",
-    "entra": "2026-12-06T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Pie nevado",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_299_athena_commando_m_snowninja/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1500,
-    "normal": 1500,
-    "sale": "2026-12-10T23:59:59.999000+00:00",
-    "entra": "2026-12-08T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Soldado salvavidas",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_217_athena_commando_m_medic/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1200,
-    "normal": 1200,
-    "sale": "2026-12-10T23:59:59.999000+00:00",
-    "entra": "2026-12-08T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Venganza",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_524_athena_commando_f_futurebikerwhite/featured.png",
-    "con_lote": null
-  },
-  {
-    "precio": 1200,
-    "normal": 1200,
-    "sale": "2026-12-09T23:59:59.999000+00:00",
-    "entra": "2026-12-07T00:00:00+00:00",
-    "seccion": 28,
-    "tipo": "skin",
-    "nombre": "Ártica",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_648_athena_commando_f_msalpine/featured.png",
-    "con_lote": null
-  },
-  {
     "precio": 4000,
     "normal": 10800,
     "sale": "2026-12-12T23:59:59.999000+00:00",
@@ -233,6 +117,130 @@
     "tipo": "skin",
     "nombre": "Stan Marsh",
     "imagen": "https://fortnite-api.com/images/cosmetics/br/character_liquidcouch/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-10T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 11,
+    "tipo": "skin",
+    "nombre": "SypherPK",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_headset/featured.png",
+    "con_lote": 2800
+  },
+  {
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Bruja surfera",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_805_athena_commando_f_punkdevilsummer/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Caballero rojo",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_034_athena_commando_f_medieval/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Encaje",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_310_athena_commando_f_streetgoth/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Hana",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_452_athena_commando_f_barium/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Patrullero par",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_801_athena_commando_f_golfsummer/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Renegada",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_013_athena_commando_f/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-10T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Flakes Power",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_oceanbreeze/featured.png",
+    "con_lote": null
+  },
+  {
+    "precio": 2800,
+    "normal": 5300,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-05T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "lote",
+    "nombre": "Lote The Boy y Drizzy",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/ff09e334656bbb29/renderimage_0.png",
+    "trae": [
+      "The Boy",
+      "Drizzy"
+    ]
+  },
+  {
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-05T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Drake",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_mowerseemride/featured.png",
+    "con_lote": 2400
+  },
+  {
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-05T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Drizzy",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_mowerseemtile/featured.png",
     "con_lote": null
   }
 ]
