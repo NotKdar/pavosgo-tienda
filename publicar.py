@@ -48,6 +48,10 @@ def main():
     if not token:
         print("Todavía no hay permiso de Instagram (secreto IG_TOKEN). No se publica.")
         return
+    if "--verificar" in sys.argv:
+        buscar_cuenta(token)
+        print(f"Conexión correcta: el permiso ve @{CUENTA}. No se publicó nada.")
+        return
     base = os.environ["BASE_URL"].rstrip("/")  # URL pública del commit actual
 
     carpeta = RAIZ / "publicaciones" / dt.datetime.now(dt.timezone.utc).date().isoformat()
