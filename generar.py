@@ -61,7 +61,7 @@ def elegir_casillas(datos):
     """Arma las casillas: skins sueltas y lotes que traen dos o más skins.
 
     El precio de una skin es la oferta más barata que la trae sola (aunque venga
-    con accesorios). Orden: lo que entró hoy primero, agrupado por sección.
+    con accesorios). Se ordenan por sección de la tienda.
     """
     hoy = fecha(datos["date"]).date()
     skins, lotes = {}, {}
@@ -95,10 +95,18 @@ def elegir_casillas(datos):
         suelta["con_lote"] = min(mayores) if mayores else None
         casillas.append(suelta)
 
-    def prioridad(c):
-        dias = (hoy - c["entra"].date()).days
-        return (dias, c["seccion"], c["tipo"] != "lote", c["nombre"])
-    return sorted(casillas, key=prioridad)
+    # Cada sección sale junta. Primero las que traen algo de hoy y, entre ellas,
+    # las colecciones (las que venden un lote de varias skins).
+    secciones = {}
+    for c in casillas:
+        secciones.setdefault(c["seccion"], []).append(c)
+
+    def prioridad(numero):
+        grupo = secciones[numero]
+        dias = min((hoy - c["entra"].date()).days for c in grupo)
+        return (dias, not any(c["tipo"] == "lote" for c in grupo), numero)
+    return [c for numero in sorted(secciones, key=prioridad)
+            for c in sorted(secciones[numero], key=lambda c: (c["tipo"] != "lote", c["nombre"]))]
 
 
 def acomodar(casillas):
@@ -138,7 +146,6 @@ def capa(base, dibujar):
 def fondo():
     img = Image.new("RGBA", (1080, 1920), FONDO + (255,))
     capa(img, lambda d: d.ellipse((380, 380, 1560, 1560), fill=(42, 18, 51, 255)))
-    capa(img, lambda d: d.ellipse((-300, 1250, 600, 2150), outline=MORADO + (102,), width=4))
 
     franja = Image.new("RGBA", (1400, 210), (34, 34, 34, 255))
     franja = franja.rotate(12, expand=True, resample=Image.BICUBIC)
@@ -249,9 +256,9 @@ def historia(dia, puestas, fotos):
     img.alpha_composite(logo(180), (MARGEN, 150))
     d = ImageDraw.Draw(img)
     titulo = bebas(138)
-    d.text((240, 140), "TIENDA ", font=titulo, fill=BLANCO)
-    d.text((240 + d.textlength("TIENDA ", font=titulo), 140), "DE HOY", font=titulo, fill=MORADO)
-    d.text((242, 268), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(66), fill=BLANCO)
+    d.text((240, 132), "TIENDA ", font=titulo, fill=BLANCO)
+    d.text((240 + d.textlength("TIENDA ", font=titulo), 132), "DE HOY", font=titulo, fill=MORADO)
+    d.text((242, 278), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(66), fill=BLANCO)
 
     ancho_col = (1080 - 2 * MARGEN - (COLUMNAS - 1) * SEP) // COLUMNAS
     alto = (ABAJO - ARRIBA - (FILAS - 1) * SEP) // FILAS
