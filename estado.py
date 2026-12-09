@@ -1,30 +1,40 @@
-"""Autos con fecha correcta: historia en Facebook y foto en TikTok."""
+"""Autos y gestos del 8 dic como publicación normal en Instagram, Facebook y TikTok."""
 import time
-from buffer import pedir, canales, crear
 
-base = "https://raw.githubusercontent.com/NotKdar/pavosgo-tienda/256e0a6eaf2c0c5ddd0048060753eca3b443360f/"
-texto = ("🚗 Autos de Fortnite · 8 de diciembre\n\n¿Cuál te llevás? Escribinos por mensaje.\n\n"
-         "#fortnite #fortnitenicaragua #tiendafortnite #pavos #nicaragua")
-cuales = []
-for c in canales():
-    print("Canal:", c["service"], c["name"])
-    comun = {"channelId": c["id"], "schedulingType": "automatic", "mode": "shareNow", "needsApproval": False}
-    if c["service"] == "facebook":
-        e = {**comun, "assets": [{"image": {"url": base + "historia-autos.jpg"}}],
-             "metadata": {"facebook": {"type": "story"}}}
-    elif c["service"] == "tiktok":
-        e = {**comun, "text": texto, "assets": [{"image": {"url": base + "ejemplo-autos.jpg"}}],
-             "metadata": {"tiktok": {"title": "Autos de Fortnite · 8 de diciembre"}}}
-    else:
-        continue
-    numero, error = crear(e)
-    print("RESULTADO", c["service"], numero, error)
-    if numero:
-        cuales.append((c["service"], numero))
-for _ in range(16):
+import requests
+
+from buffer import canales, crear, pedir
+
+BASE = "https://raw.githubusercontent.com/NotKdar/pavosgo-tienda/b56c3f38bb5df354b4f86ce47c19059cb5cc4e51/publicaciones/piloto/"
+CANALES = {("instagram", "pavosgonicaragua"), ("facebook", "pavos go nicaragua"), ("tiktok", "pavosgonic")}
+POSTS = {"autos": ["autos.jpg"], "gestos": ["gestos-1.jpg", "gestos-2.jpg"]}
+
+mios = [c for c in canales() if (c["service"], c["name"].strip().lower()) in CANALES]
+print("Canales:", [(c["service"], c["name"]) for c in mios])
+enviados = []
+for nombre, fotos in POSTS.items():
+    r = requests.get(f"{BASE}texto-{nombre}.txt", timeout=60)
+    r.raise_for_status()
+    texto = r.content.decode("utf-8")
+    for c in mios:
+        red = c["service"]
+        extra = {"instagram": {"type": "post", "shouldShareToFeed": True},
+                 "facebook": {"type": "post"},
+                 "tiktok": {"title": texto.splitlines()[0]}}[red]
+        numero, error = crear({"channelId": c["id"], "text": texto, "schedulingType": "automatic",
+                               "mode": "shareNow", "needsApproval": False,
+                               "assets": [{"image": {"url": BASE + f}} for f in fotos],
+                               "metadata": {red: extra}})
+        print("RESULTADO", nombre, red, numero, error)
+        if numero:
+            enviados.append((nombre, red, numero))
+
+estados = []
+for _ in range(20):
     time.sleep(15)
-    estados = [(r, pedir('{ post(input: {id: "%s"}) { status externalLink error { message } } }' % n)["post"]) for r, n in cuales]
-    if all(e["status"] != "sending" for _, e in estados):
+    estados = [(n, r, pedir('{ post(input: {id: "%s"}) { status externalLink error { message } } }' % i)["post"])
+               for n, r, i in enviados]
+    if all(e["status"] == "sent" or e["status"] == "error" for _, _, e in estados):
         break
-for r, e in estados:
-    print("ESTADO", r, e)
+for n, r, e in estados:
+    print("ESTADO", n, r, e)
