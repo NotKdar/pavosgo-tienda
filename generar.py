@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parent
 API = "https://fortnite-api.com/v2/shop?language=es-419"
@@ -306,6 +306,15 @@ def contener(imagen, ancho, alto):
     escala = min((ancho - 40) / imagen.width, (alto - 24) / imagen.height)
     imagen = imagen.resize((max(1, round(imagen.width * escala)),
                             max(1, round(imagen.height * escala))), Image.LANCZOS)
+    # Las imágenes de autos vienen cortadas a la derecha: difuminar ese borde
+    alfa = imagen.getchannel("A")
+    corte = alfa.crop((imagen.width - 2, 0, imagen.width, imagen.height))
+    if sum(v > 128 for v in corte.getdata()) > imagen.height * 0.3:
+        zona = round(imagen.width * 0.22)
+        rampa = Image.new("L", (imagen.width, 1), 255)
+        for i in range(zona):
+            rampa.putpixel((imagen.width - zona + i, 0), round(255 * (1 - (i + 1) / zona)))
+        imagen.putalpha(ImageChops.multiply(alfa, rampa.resize(imagen.size)))
     lienzo = degradado(ancho, alto)
     lienzo.alpha_composite(imagen, ((ancho - imagen.width) // 2, (alto - imagen.height) // 2))
     return lienzo
