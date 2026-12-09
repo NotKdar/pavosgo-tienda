@@ -326,11 +326,10 @@ def foto_auto(imagen, ancho, alto):
         return contener(imagen, ancho, alto)  # imagen sin fondo (respaldo)
     imagen = imagen.convert("RGB")
     w, h = imagen.size
-    imagen = imagen.crop((round(w * 0.29), round(h * 0.17), round(w * 0.985), round(h * 0.86)))
-    escala = max(ancho / imagen.width, alto / imagen.height)
-    imagen = imagen.resize((round(imagen.width * escala), round(imagen.height * escala)), Image.LANCZOS)
-    x, y = (imagen.width - ancho) // 2, (imagen.height - alto) // 2
-    foto = imagen.crop((x, y, x + ancho, y + alto)).convert("RGBA")
+    imagen = imagen.crop((round(w * 0.27), round(h * 0.09), w, round(h * 0.91)))
+    # Entero: se ajusta al alto de la casilla sin recortar el auto
+    ancho = round(imagen.width * alto / imagen.height)
+    foto = imagen.resize((ancho, alto), Image.LANCZOS).convert("RGBA")
     # Fundir el borde derecho con el fondo de la casilla
     rampa = Image.new("L", (ancho, 1), 255)
     zona = round(ancho * 0.18)
@@ -390,9 +389,10 @@ def pagina_autos(dia, autos, fotos):
     for n, a in enumerate(autos):
         x, y = MARGEN, ARRIBA + n * (alto + SEP)
         img.alpha_composite(degradado(ancho, alto), (x, y))
-        img.alpha_composite(foto_auto(fotos[a["imagen"]], ancho_foto, alto), (x, y))
+        foto = foto_auto(fotos[a["imagen"]], ancho_foto, alto)
+        img.alpha_composite(foto, (x, y))
         d = ImageDraw.Draw(img)
-        tx = x + ancho_foto + 10
+        tx = x + foto.width + 10
         libre = x + ancho - 24 - tx
         nombre, fuente = ajustar(d, a["nombre"], "SemiBold", 34, 22, libre)
         d.text((tx, y + 90), nombre, font=fuente, fill=BLANCO, anchor="lm")
