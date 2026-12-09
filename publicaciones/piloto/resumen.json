@@ -1,0 +1,92 @@
+{
+  "skins": 29,
+  "gestos_en_tienda": 32,
+  "autos": [
+    [
+      "Mercedes-AMG GT 63 S",
+      2500
+    ],
+    [
+      "Ford Mustang GTD",
+      2800
+    ],
+    [
+      "GMC Sierra 2500 AT4X",
+      2400
+    ]
+  ],
+  "gestos": [
+    [
+      "Silla cohete",
+      800
+    ],
+    [
+      "Despampanante",
+      500
+    ],
+    [
+      "Domina la pelota",
+      500
+    ],
+    [
+      "El baile de Tylil",
+      500
+    ],
+    [
+      "El baile del pollo",
+      500
+    ],
+    [
+      "Me rehúso",
+      500
+    ],
+    [
+      "Reclama el trono",
+      500
+    ],
+    [
+      "Madre de dragones",
+      400
+    ],
+    [
+      "Dance Monkey",
+      300
+    ],
+    [
+      "APT.",
+      500
+    ],
+    [
+      "Alocado",
+      500
+    ],
+    [
+      "Ascenso social",
+      500
+    ],
+    [
+      "Burning Bridges",
+      500
+    ],
+    [
+      "Da' Dip",
+      500
+    ],
+    [
+      "FUTW",
+      500
+    ],
+    [
+      "Hotline Bling",
+      500
+    ],
+    [
+      "Midnight Sun",
+      500
+    ],
+    [
+      "Miku Miku ni Shite Ageru♪",
+      500
+    ]
+  ]
+}
