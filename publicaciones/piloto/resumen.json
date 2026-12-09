@@ -18,75 +18,93 @@
   "gestos": [
     [
       "Silla cohete",
-      800
+      800,
+      true
     ],
     [
       "Despampanante",
-      500
+      500,
+      true
     ],
     [
       "Domina la pelota",
-      500
+      500,
+      true
     ],
     [
       "El baile de Tylil",
-      500
+      500,
+      true
     ],
     [
       "El baile del pollo",
-      500
+      500,
+      true
     ],
     [
       "Me rehúso",
-      500
+      500,
+      true
     ],
     [
       "Reclama el trono",
-      500
+      500,
+      true
     ],
     [
       "Madre de dragones",
-      400
+      400,
+      true
     ],
     [
       "Dance Monkey",
-      300
+      300,
+      true
     ],
     [
       "APT.",
-      500
+      500,
+      true
     ],
     [
       "Alocado",
-      500
+      500,
+      true
     ],
     [
       "Ascenso social",
-      500
+      500,
+      true
     ],
     [
       "Burning Bridges",
-      500
+      500,
+      true
     ],
     [
       "Da' Dip",
-      500
+      500,
+      true
     ],
     [
       "FUTW",
-      500
+      500,
+      true
     ],
     [
       "Hotline Bling",
-      500
+      500,
+      true
     ],
     [
       "Midnight Sun",
-      500
+      500,
+      true
     ],
     [
-      "Miku Miku ni Shite Ageru♪",
-      500
+      "Miku Miku ni Shite Ageru",
+      500,
+      true
     ]
   ]
 }
