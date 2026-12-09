@@ -275,6 +275,73 @@ def pagina(dia, puestas, fotos, numero, total):
     return img.convert("RGB")
 
 
+def elegir_autos(datos, cuantos=3):
+    """Hasta 3 carrocerías de la tienda: primero las que entraron hoy."""
+    hoy = fecha(datos["date"]).date()
+    autos = {}
+    for oferta in datos["entries"]:
+        cuerpos = [a for a in oferta.get("cars") or []
+                   if (a.get("type") or {}).get("value", "").lower() in ("body", "carbody")]
+        if not cuerpos:
+            continue
+        auto = cuerpos[0]
+        imagen = render(oferta) or (auto.get("images") or {}).get("large")
+        if not imagen:
+            continue
+        nuevo = {"nombre": auto["name"], "imagen": imagen, "precio": oferta["finalPrice"],
+                 "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"])}
+        # Si el mismo auto está en varias ofertas, vale la más barata
+        if auto["name"] not in autos or nuevo["precio"] < autos[auto["name"]]["precio"]:
+            autos[auto["name"]] = nuevo
+    orden = sorted(autos.values(), key=lambda a: (a["entra"].date() != hoy, -a["precio"], a["nombre"]))
+    return orden[:cuantos]
+
+
+def contener(imagen, ancho, alto):
+    """El auto entero, centrado, sin recortarlo."""
+    imagen = imagen.convert("RGBA")
+    caja = imagen.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
+    if caja:
+        imagen = imagen.crop(caja)
+    escala = min((ancho - 40) / imagen.width, (alto - 24) / imagen.height)
+    imagen = imagen.resize((max(1, round(imagen.width * escala)),
+                            max(1, round(imagen.height * escala))), Image.LANCZOS)
+    lienzo = degradado(ancho, alto)
+    lienzo.alpha_composite(imagen, ((ancho - imagen.width) // 2, (alto - imagen.height) // 2))
+    return lienzo
+
+
+def pagina_autos(dia, autos, fotos):
+    img = fondo()
+    img.alpha_composite(logo(140), (MARGEN, 36))
+    d = ImageDraw.Draw(img)
+    titulo = bebas(112)
+    d.text((196, 30), "AUTOS ", font=titulo, fill=BLANCO)
+    d.text((196 + d.textlength("AUTOS ", font=titulo), 30), "DE HOY", font=titulo, fill=MORADO)
+    d.text((198, 132), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(52), fill=BLANCO)
+
+    ancho = ANCHO - 2 * MARGEN
+    alto = (ABAJO - ARRIBA - 2 * SEP) // 3
+    barra = 78
+    for n, a in enumerate(autos):
+        y = ARRIBA + n * (alto + SEP)
+        img.paste(contener(fotos[a["imagen"]], ancho, alto - barra), (MARGEN, y))
+        base = y + alto - barra
+        d.rectangle((MARGEN, base, MARGEN + ancho - 1, y + alto - 1), fill=MORADO)
+        salida = a["sale"].astimezone(ZONA)
+        precio = f"{miles(a['precio'])} pavos"
+        libre = ancho - 60 - d.textlength(precio, font=inter(40, "ExtraBold"))
+        nombre, fuente = ajustar(d, a["nombre"], "SemiBold", 32, 22, libre)
+        d.text((MARGEN + 20, base + 26), nombre, font=fuente, fill=BLANCO, anchor="lm")
+        d.text((MARGEN + 20, base + 58), f"Sale {salida.day} {MESES[salida.month - 1][:3]}",
+               font=inter(20, "Medium"), fill=BLANCO, anchor="lm")
+        d.text((MARGEN + ancho - 20, base + barra // 2), precio,
+               font=inter(40, "ExtraBold"), fill=BLANCO, anchor="rm")
+    d.text((ANCHO // 2, 1312), "@pavosgonicaragua · Pedí el tuyo por mensaje",
+           font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
+    return img.convert("RGB")
+
+
 def texto_publicacion(dia):
     return (
         f"🛒 Tienda de Fortnite · {dia.day} de {MESES[dia.month - 1]}\n\n"

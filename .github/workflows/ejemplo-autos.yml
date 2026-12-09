@@ -1,0 +1,23 @@
+name: Ejemplo de autos
+
+on:
+  push:
+    branches: [autos]
+
+permissions:
+  contents: read
+
+jobs:
+  ejemplo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python ejemplo_autos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ejemplo
+          path: ejemplo-autos.jpg
