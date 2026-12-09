@@ -4,6 +4,7 @@ import io
 import json
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -422,10 +423,12 @@ def elegir_gestos(datos):
         if len(items) != 1 or otros or (items[0].get("type") or {}).get("value") != "emote":
             continue
         imagenes = items[0].get("images") or {}
-        imagen = imagenes.get("featured") or imagenes.get("icon") or render(oferta)
+        imagen = render(oferta) or imagenes.get("featured") or imagenes.get("icon")
         if not imagen:
             continue
-        nuevo = {"nombre": items[0]["name"], "imagen": imagen, "precio": oferta["finalPrice"],
+        # La letra no tiene símbolos como la nota musical
+        nombre = "".join(c for c in items[0]["name"] if unicodedata.category(c) != "So").strip()
+        nuevo = {"con_render": bool(render(oferta)), "nombre": nombre, "imagen": imagen, "precio": oferta["finalPrice"],
                  "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"])}
         if nuevo["nombre"] not in gestos or nuevo["precio"] < gestos[nuevo["nombre"]]["precio"]:
             gestos[nuevo["nombre"]] = nuevo
@@ -541,7 +544,7 @@ def main():
     (carpeta / "resumen.json").write_text(json.dumps(
         {"skins": len(disponibles), "gestos_en_tienda": len(todos),
          "autos": [[a["nombre"], a["precio"]] for a in autos],
-         "gestos": [[g["nombre"], g["precio"]] for g in gestos]},
+         "gestos": [[g["nombre"], g["precio"], g["con_render"]] for g in gestos]},
         ensure_ascii=False, indent=2), encoding="utf-8")
 
 if __name__ == "__main__":
