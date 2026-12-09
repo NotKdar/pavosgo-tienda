@@ -332,7 +332,7 @@ def foto_auto(imagen, ancho, alto):
     foto = imagen.resize((ancho, alto), Image.LANCZOS).convert("RGBA")
     # Fundir el borde derecho con el fondo de la casilla
     rampa = Image.new("L", (ancho, 1), 255)
-    zona = round(ancho * 0.18)
+    zona = round(ancho * 0.09)
     for i in range(zona):
         rampa.putpixel((ancho - zona + i, 0), round(255 * (1 - (i + 1) / zona) ** 1.6))
     foto.putalpha(rampa.resize((ancho, alto)))
