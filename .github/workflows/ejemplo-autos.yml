@@ -5,7 +5,7 @@ on:
     branches: [autos]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   ejemplo:
@@ -17,7 +17,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python ejemplo_autos.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ejemplo
-          path: ejemplo-autos.jpg
+      - name: Guardar el ejemplo en la rama de prueba
+        run: |
+          git config user.name "tienda-bot"
+          git config user.email "tienda-bot@users.noreply.github.com"
+          git add ejemplo-autos.jpg
+          git commit -m "Ejemplo de autos"
+          git push
