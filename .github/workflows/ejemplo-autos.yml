@@ -21,6 +21,6 @@ jobs:
         run: |
           git config user.name "tienda-bot"
           git config user.email "tienda-bot@users.noreply.github.com"
-          git add -f *.png *.jpg 2>/dev/null || true
+          git add -f ejemplo-autos.jpg
           git commit -m "Ejemplo de autos"
           git push
