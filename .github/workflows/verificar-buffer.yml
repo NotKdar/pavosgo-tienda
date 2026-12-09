@@ -1,0 +1,23 @@
+name: Verificar conexión con Buffer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [verificar-buffer]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Leer canales (no publica)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python buffer.py
