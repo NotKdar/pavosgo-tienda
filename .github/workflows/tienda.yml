@@ -61,7 +61,8 @@ jobs:
           git pull --rebase
           git push
       - name: Esperar hasta las 6:30 p. m. de Managua
-        if: github.event_name == 'schedule' && env.YA_PUBLICADO != 'si'
+        # También cuando lo dispara el reloj externo; después de las 6:30 no espera
+        if: (github.event_name == 'schedule' || inputs.publicar) && env.YA_PUBLICADO != 'si'
         run: |
           faltan=$(( $(date -u -d "today 00:30" +%s) - $(date -u +%s) ))
           if [ "$faltan" -gt 0 ]; then sleep "$faltan"; fi
