@@ -285,7 +285,7 @@ def elegir_autos(datos, cuantos=3):
         if not cuerpos:
             continue
         auto = cuerpos[0]
-        imagen = render(oferta) or (auto.get("images") or {}).get("large")
+        imagen = (auto.get("images") or {}).get("large") or render(oferta)
         if not imagen:
             continue
         nuevo = {"nombre": auto["name"], "imagen": imagen, "precio": oferta["finalPrice"],
