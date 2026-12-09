@@ -285,7 +285,7 @@ def elegir_autos(datos, cuantos=3):
         if not cuerpos:
             continue
         auto = cuerpos[0]
-        imagen = (auto.get("images") or {}).get("large") or render(oferta)
+        imagen = render(oferta) or (auto.get("images") or {}).get("large")
         if not imagen:
             continue
         nuevo = {"nombre": auto["name"], "imagen": imagen, "precio": oferta["finalPrice"],
@@ -320,6 +320,60 @@ def contener(imagen, ancho, alto):
     return lienzo
 
 
+def foto_auto(imagen, ancho, alto):
+    """Auto completo: recorta la foto de la tienda (sin los íconos de la izquierda)."""
+    if imagen.mode == "RGBA" and imagen.getchannel("A").getextrema()[0] < 200:
+        return contener(imagen, ancho, alto)  # imagen sin fondo (respaldo)
+    imagen = imagen.convert("RGB")
+    w, h = imagen.size
+    imagen = imagen.crop((round(w * 0.29), round(h * 0.17), round(w * 0.985), round(h * 0.86)))
+    escala = max(ancho / imagen.width, alto / imagen.height)
+    imagen = imagen.resize((round(imagen.width * escala), round(imagen.height * escala)), Image.LANCZOS)
+    x, y = (imagen.width - ancho) // 2, (imagen.height - alto) // 2
+    foto = imagen.crop((x, y, x + ancho, y + alto)).convert("RGBA")
+    # Fundir el borde derecho con el fondo de la casilla
+    rampa = Image.new("L", (ancho, 1), 255)
+    zona = round(ancho * 0.18)
+    for i in range(zona):
+        rampa.putpixel((ancho - zona + i, 0), round(255 * (1 - (i + 1) / zona) ** 1.6))
+    foto.putalpha(rampa.resize((ancho, alto)))
+    return foto
+
+
+def icono(red, tam):
+    """Ícono redondo morado con el símbolo en blanco (dibujado a 4x para suavizar)."""
+    k = tam * 4
+    img = Image.new("RGBA", (k, k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse((0, 0, k - 1, k - 1), fill=MORADO + (255,))
+    b = BLANCO + (255,)
+    if red == "instagram":
+        m, g = k * 0.27, k * 0.065
+        d.rounded_rectangle((m, m, k - m, k - m), radius=k * 0.13, outline=b, width=round(g))
+        r = k * 0.11
+        d.ellipse((k / 2 - r, k / 2 - r, k / 2 + r, k / 2 + r), outline=b, width=round(g))
+        p = k * 0.035
+        d.ellipse((k * 0.62 - p, k * 0.38 - p, k * 0.62 + p, k * 0.38 + p), fill=b)
+    elif red == "facebook":
+        f = inter(round(k * 0.62), "ExtraBold")
+        d.text((k * 0.53, k * 0.56), "f", font=f, fill=b, anchor="mm")
+    else:  # tiktok: nota musical
+        g = k * 0.085
+        x = k * 0.53
+        d.rectangle((x - g / 2, k * 0.24, x + g / 2, k * 0.66), fill=b)
+        r = k * 0.13
+        d.ellipse((x - g / 2 - 2 * r + g, k * 0.66 - r, x + g / 2, k * 0.66 + r), outline=b, width=round(g))
+        d.arc((x - k * 0.02, k * 0.06, x + k * 0.26, k * 0.38), start=90, end=180, fill=b, width=round(g))
+    return img.resize((tam, tam), Image.LANCZOS)
+
+
+def redes(img, y):
+    tam, sep = 46, 12
+    x = ANCHO - MARGEN - 3 * tam - 2 * sep
+    for n, red in enumerate(("instagram", "facebook", "tiktok")):
+        img.alpha_composite(icono(red, tam), (x + n * (tam + sep), y))
+
+
 def pagina_autos(dia, autos, fotos):
     img = fondo()
     img.alpha_composite(logo(140), (MARGEN, 36))
@@ -328,26 +382,29 @@ def pagina_autos(dia, autos, fotos):
     d.text((196, 30), "AUTOS ", font=titulo, fill=BLANCO)
     d.text((196 + d.textlength("AUTOS ", font=titulo), 30), "DE HOY", font=titulo, fill=MORADO)
     d.text((198, 132), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(52), fill=BLANCO)
+    redes(img, 52)
 
     ancho = ANCHO - 2 * MARGEN
     alto = (ABAJO - ARRIBA - 2 * SEP) // 3
-    barra = 78
+    ancho_foto = round(alto * 1.62)
     for n, a in enumerate(autos):
-        y = ARRIBA + n * (alto + SEP)
-        img.paste(contener(fotos[a["imagen"]], ancho, alto - barra), (MARGEN, y))
-        base = y + alto - barra
-        d.rectangle((MARGEN, base, MARGEN + ancho - 1, y + alto - 1), fill=MORADO)
+        x, y = MARGEN, ARRIBA + n * (alto + SEP)
+        img.alpha_composite(degradado(ancho, alto), (x, y))
+        img.alpha_composite(foto_auto(fotos[a["imagen"]], ancho_foto, alto), (x, y))
+        d = ImageDraw.Draw(img)
+        tx = x + ancho_foto + 10
+        libre = x + ancho - 24 - tx
+        nombre, fuente = ajustar(d, a["nombre"], "SemiBold", 34, 22, libre)
+        d.text((tx, y + 90), nombre, font=fuente, fill=BLANCO, anchor="lm")
         salida = a["sale"].astimezone(ZONA)
+        d.text((tx, y + 134), f"Sale {salida.day} {MESES[salida.month - 1][:3]}",
+               font=inter(22, "Medium"), fill=(220, 210, 228), anchor="lm")
         precio = f"{miles(a['precio'])} pavos"
-        libre = ancho - 60 - d.textlength(precio, font=inter(40, "ExtraBold"))
-        nombre, fuente = ajustar(d, a["nombre"], "SemiBold", 32, 22, libre)
-        d.text((MARGEN + 20, base + 26), nombre, font=fuente, fill=BLANCO, anchor="lm")
-        d.text((MARGEN + 20, base + 58), f"Sale {salida.day} {MESES[salida.month - 1][:3]}",
-               font=inter(20, "Medium"), fill=BLANCO, anchor="lm")
-        d.text((MARGEN + ancho - 20, base + barra // 2), precio,
-               font=inter(40, "ExtraBold"), fill=BLANCO, anchor="rm")
-    d.text((ANCHO // 2, 1312), "@pavosgonicaragua · Pedí el tuyo por mensaje",
-           font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
+        fp = inter(40, "ExtraBold")
+        ancho_p = d.textlength(precio, font=fp) + 44
+        d.rounded_rectangle((tx, y + 186, tx + ancho_p, y + 256), radius=14, fill=MORADO)
+        d.text((tx + 22, y + 221), precio, font=fp, fill=BLANCO, anchor="lm")
+    d.text((ANCHO // 2, 1312), "@pavosgonicaragua", font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
     return img.convert("RGB")
 
 
