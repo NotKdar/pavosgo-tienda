@@ -1,14 +1,15 @@
-"""Genera el carrusel "Tienda de hoy" de Pavos Go Nicaragua (1080x1350, JPG)."""
+"""Genera las 3 publicaciones diarias de Pavos Go Nicaragua: skins, autos y gestos (1080x1350)."""
 import datetime as dt
 import io
 import json
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parent
 API = "https://fortnite-api.com/v2/shop?language=es-419"
@@ -255,14 +256,28 @@ def logo(tam):
     return marca
 
 
-def pagina(dia, puestas, fotos, numero, total):
+def encabezado(palabra, dia):
+    """Logo, título, fecha e íconos de redes: iguales en las tres publicaciones."""
     img = fondo()
     img.alpha_composite(logo(140), (MARGEN, 36))
     d = ImageDraw.Draw(img)
     titulo = bebas(112)
-    d.text((196, 30), "TIENDA ", font=titulo, fill=BLANCO)
-    d.text((196 + d.textlength("TIENDA ", font=titulo), 30), "DE HOY", font=titulo, fill=MORADO)
+    d.text((196, 30), palabra + " ", font=titulo, fill=BLANCO)
+    d.text((196 + d.textlength(palabra + " ", font=titulo), 30), "DE HOY", font=titulo, fill=MORADO)
     d.text((198, 132), f"{dia.day} DE {MESES[dia.month - 1].upper()}", font=bebas(52), fill=BLANCO)
+    redes(img, 52)
+    return img
+
+
+def cerrar(img):
+    ImageDraw.Draw(img).text((ANCHO // 2, 1312), "@pavosgonicaragua",
+                             font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
+    return img.convert("RGB")
+
+
+def pagina(dia, puestas, fotos, numero, total):
+    img = encabezado("SKINS", dia)
+    d = ImageDraw.Draw(img)
 
     ancho_col = (ANCHO - 2 * MARGEN - (COLUMNAS - 1) * SEP) // COLUMNAS
     alto = (ABAJO - ARRIBA - (FILAS - 1) * SEP) // FILAS
@@ -270,14 +285,195 @@ def pagina(dia, puestas, fotos, numero, total):
         if pag == numero:
             casilla(img, c, MARGEN + col * (ancho_col + SEP), ARRIBA + fila * (alto + SEP),
                     span * ancho_col + (span - 1) * SEP, alto, fotos[c["imagen"]])
-    pie = "@pavosgonicaragua · Pedí la tuya por mensaje"
-    d.text((ANCHO // 2, 1312), pie, font=inter(28, "SemiBold"), fill=BLANCO, anchor="mm")
-    return img.convert("RGB")
+    return cerrar(img)
 
 
-def texto_publicacion(dia):
+def elegir_autos(datos, cuantos=3):
+    """Hasta 3 carrocerías de la tienda: primero las que entraron hoy."""
+    hoy = fecha(datos["date"]).date()
+    autos = {}
+    for oferta in datos["entries"]:
+        cuerpos = [a for a in oferta.get("cars") or []
+                   if (a.get("type") or {}).get("value", "").lower() in ("body", "carbody")]
+        if not cuerpos:
+            continue
+        auto = cuerpos[0]
+        imagen = render(oferta) or (auto.get("images") or {}).get("large")
+        if not imagen:
+            continue
+        nuevo = {"nombre": auto["name"], "imagen": imagen, "precio": oferta["finalPrice"],
+                 "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"])}
+        # Si el mismo auto está en varias ofertas, vale la más barata
+        if auto["name"] not in autos or nuevo["precio"] < autos[auto["name"]]["precio"]:
+            autos[auto["name"]] = nuevo
+    orden = sorted(autos.values(), key=lambda a: (a["entra"].date() != hoy, -a["precio"], a["nombre"]))
+    return orden[:cuantos]
+
+
+def contener(imagen, ancho, alto):
+    """El auto entero, centrado, sin recortarlo."""
+    imagen = imagen.convert("RGBA")
+    caja = imagen.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
+    if caja:
+        imagen = imagen.crop(caja)
+    escala = min((ancho - 40) / imagen.width, (alto - 24) / imagen.height)
+    imagen = imagen.resize((max(1, round(imagen.width * escala)),
+                            max(1, round(imagen.height * escala))), Image.LANCZOS)
+    # Las imágenes de autos vienen cortadas a la derecha: difuminar ese borde
+    alfa = imagen.getchannel("A")
+    corte = alfa.crop((imagen.width - 2, 0, imagen.width, imagen.height))
+    if sum(v > 128 for v in corte.getdata()) > imagen.height * 0.3:
+        zona = round(imagen.width * 0.22)
+        rampa = Image.new("L", (imagen.width, 1), 255)
+        for i in range(zona):
+            rampa.putpixel((imagen.width - zona + i, 0), round(255 * (1 - (i + 1) / zona)))
+        imagen.putalpha(ImageChops.multiply(alfa, rampa.resize(imagen.size)))
+    lienzo = degradado(ancho, alto)
+    lienzo.alpha_composite(imagen, ((ancho - imagen.width) // 2, (alto - imagen.height) // 2))
+    return lienzo
+
+
+def foto_auto(imagen, ancho, alto):
+    """Auto completo: recorta la foto de la tienda (sin los íconos de la izquierda)."""
+    if imagen.mode == "RGBA" and imagen.getchannel("A").getextrema()[0] < 200:
+        return contener(imagen, ancho, alto)  # imagen sin fondo (respaldo)
+    imagen = imagen.convert("RGB")
+    w, h = imagen.size
+    imagen = imagen.crop((round(w * 0.27), round(h * 0.09), w, round(h * 0.91)))
+    # Entero: se ajusta al alto de la casilla sin recortar el auto
+    ancho = round(imagen.width * alto / imagen.height)
+    foto = imagen.resize((ancho, alto), Image.LANCZOS).convert("RGBA")
+    # Fundir el borde derecho con el fondo de la casilla
+    rampa = Image.new("L", (ancho, 1), 255)
+    zona = round(ancho * 0.09)
+    for i in range(zona):
+        rampa.putpixel((ancho - zona + i, 0), round(255 * (1 - (i + 1) / zona) ** 1.6))
+    foto.putalpha(rampa.resize((ancho, alto)))
+    return foto
+
+
+def icono(red, tam):
+    """Ícono redondo morado con el símbolo en blanco (dibujado a 4x para suavizar)."""
+    k = tam * 4
+    img = Image.new("RGBA", (k, k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse((0, 0, k - 1, k - 1), fill=MORADO + (255,))
+    b = BLANCO + (255,)
+    if red == "instagram":
+        m, g = k * 0.27, k * 0.065
+        d.rounded_rectangle((m, m, k - m, k - m), radius=k * 0.13, outline=b, width=round(g))
+        r = k * 0.11
+        d.ellipse((k / 2 - r, k / 2 - r, k / 2 + r, k / 2 + r), outline=b, width=round(g))
+        p = k * 0.035
+        d.ellipse((k * 0.62 - p, k * 0.38 - p, k * 0.62 + p, k * 0.38 + p), fill=b)
+    elif red == "facebook":
+        f = inter(round(k * 0.62), "ExtraBold")
+        d.text((k * 0.53, k * 0.56), "f", font=f, fill=b, anchor="mm")
+    else:  # tiktok: nota musical
+        g = k * 0.085
+        x = k * 0.53
+        d.rectangle((x - g / 2, k * 0.24, x + g / 2, k * 0.66), fill=b)
+        r = k * 0.13
+        d.ellipse((x - g / 2 - 2 * r + g, k * 0.66 - r, x + g / 2, k * 0.66 + r), outline=b, width=round(g))
+        d.arc((x - k * 0.02, k * 0.06, x + k * 0.26, k * 0.38), start=90, end=180, fill=b, width=round(g))
+    return img.resize((tam, tam), Image.LANCZOS)
+
+
+def redes(img, y):
+    tam, sep = 46, 12
+    x = ANCHO - MARGEN - 3 * tam - 2 * sep
+    for n, red in enumerate(("instagram", "facebook", "tiktok")):
+        img.alpha_composite(icono(red, tam), (x + n * (tam + sep), y))
+
+
+def pagina_autos(dia, autos, fotos):
+    img = encabezado("AUTOS", dia)
+    d = ImageDraw.Draw(img)
+    ancho = ANCHO - 2 * MARGEN
+    alto = (ABAJO - ARRIBA - 2 * SEP) // 3
+    ancho_foto = round(alto * 1.62)
+    for n, a in enumerate(autos):
+        x, y = MARGEN, ARRIBA + n * (alto + SEP)
+        img.alpha_composite(degradado(ancho, alto), (x, y))
+        foto = foto_auto(fotos[a["imagen"]], ancho_foto, alto)
+        img.alpha_composite(foto, (x, y))
+        d = ImageDraw.Draw(img)
+        tx = x + foto.width + 10
+        libre = x + ancho - 24 - tx
+        nombre, fuente = ajustar(d, a["nombre"], "SemiBold", 34, 22, libre)
+        d.text((tx, y + 90), nombre, font=fuente, fill=BLANCO, anchor="lm")
+        salida = a["sale"].astimezone(ZONA)
+        d.text((tx, y + 134), f"Sale {salida.day} {MESES[salida.month - 1][:3]}",
+               font=inter(22, "Medium"), fill=(220, 210, 228), anchor="lm")
+        precio = f"{miles(a['precio'])} pavos"
+        fp = inter(40, "ExtraBold")
+        ancho_p = d.textlength(precio, font=fp) + 44
+        d.rounded_rectangle((tx, y + 186, tx + ancho_p, y + 256), radius=14, fill=MORADO)
+        d.text((tx + 22, y + 221), precio, font=fp, fill=BLANCO, anchor="lm")
+    return cerrar(img)
+
+
+def elegir_gestos(datos):
+    """Gestos y bailes que se venden solos: primero los que entraron hoy."""
+    hoy = fecha(datos["date"]).date()
+    gestos = {}
+    for oferta in datos["entries"]:
+        items = oferta.get("brItems") or []
+        otros = any(oferta.get(k) for k in ("tracks", "instruments", "cars", "legoKits"))
+        if len(items) != 1 or otros or (items[0].get("type") or {}).get("value") != "emote":
+            continue
+        imagenes = items[0].get("images") or {}
+        imagen = render(oferta) or imagenes.get("featured") or imagenes.get("icon")
+        if not imagen:
+            continue
+        # La letra no tiene símbolos como la nota musical
+        nombre = "".join(c for c in items[0]["name"] if unicodedata.category(c) != "So").strip()
+        nuevo = {"nombre": nombre, "imagen": imagen, "precio": oferta["finalPrice"],
+                 "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"])}
+        if nuevo["nombre"] not in gestos or nuevo["precio"] < gestos[nuevo["nombre"]]["precio"]:
+            gestos[nuevo["nombre"]] = nuevo
+    return sorted(gestos.values(), key=lambda g: (g["entra"].date() != hoy, -g["precio"], g["nombre"]))
+
+
+def encajar(imagen, ancho, alto):
+    """La figura entera, centrada, sin recortarla."""
+    imagen = imagen.convert("RGBA")
+    caja = imagen.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
+    if caja:
+        imagen = imagen.crop(caja)
+    escala = min((ancho - 16) / imagen.width, (alto - 16) / imagen.height)
+    imagen = imagen.resize((max(1, round(imagen.width * escala)),
+                            max(1, round(imagen.height * escala))), Image.LANCZOS)
+    lienzo = degradado(ancho, alto)
+    lienzo.alpha_composite(imagen, ((ancho - imagen.width) // 2, (alto - imagen.height) // 2))
+    return lienzo
+
+
+def pagina_gestos(dia, gestos, fotos):
+    img = encabezado("GESTOS", dia)
+    d = ImageDraw.Draw(img)
+    ancho = (ANCHO - 2 * MARGEN - 2 * SEP) // 3
+    alto = (ABAJO - ARRIBA - 2 * SEP) // 3
+    barra = 96
+    for n, g in enumerate(gestos):
+        x = MARGEN + (n % 3) * (ancho + SEP)
+        y = ARRIBA + (n // 3) * (alto + SEP)
+        img.paste(encajar(fotos[g["imagen"]], ancho, alto - barra), (x, y))
+        arriba = y + alto - barra
+        d.rectangle((x, arriba, x + ancho - 1, y + alto - 1), fill=MORADO)
+        nombre, fuente = ajustar(d, g["nombre"], "SemiBold", 26, 18, ancho - 24)
+        d.text((x + 12, arriba + 19), nombre, font=fuente, fill=BLANCO, anchor="lm")
+        d.text((x + 12, arriba + 50), f"{miles(g['precio'])} pavos", font=inter(32, "ExtraBold"),
+               fill=BLANCO, anchor="lm")
+        salida = g["sale"].astimezone(ZONA)
+        d.text((x + 12, arriba + 79), f"Sale {salida.day} {MESES[salida.month - 1][:3]}",
+               font=inter(19, "Medium"), fill=BLANCO, anchor="lm")
+    return cerrar(img)
+
+
+def texto_publicacion(dia, titulo="🛒 Skins de la tienda"):
     return (
-        f"🛒 Tienda de Fortnite · {dia.day} de {MESES[dia.month - 1]}\n\n"
+        f"{titulo} · {dia.day} de {MESES[dia.month - 1]}\n\n"
         "¿Cuál te llevás? Escribinos por mensaje.\n"
         "⚡ Entrega en menos de 24 hrs\n"
         "💳 PayPal, transferencia o depósito\n"
@@ -292,6 +488,30 @@ def descargar_foto(url):
     r = requests.get(url, timeout=60)
     r.raise_for_status()
     return Image.open(io.BytesIO(r.content))
+
+
+def preparar(carpeta):
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for viejo in carpeta.glob("*.jpg"):
+        viejo.unlink()
+    return carpeta
+
+
+def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
+    """Publicación de autos o gestos. Si no hay nada ese día, no deja imágenes."""
+    preparar(carpeta)
+    listos = []
+    for a in lista:
+        try:
+            fotos[a["imagen"]] = descargar_foto(a["imagen"])
+            listos.append(a)
+        except Exception as error:
+            print(f"Sin imagen para {a['nombre']}: {error}")
+    for n in range(0, len(listos), por_pagina):
+        destino = carpeta / f"{n // por_pagina + 1}.jpg"
+        dibujar(publicacion, listos[n:n + por_pagina], fotos).save(destino, quality=92)
+        print("Creada", destino.relative_to(RAIZ))
+    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo), encoding="utf-8")
 
 
 def main():
@@ -314,14 +534,11 @@ def main():
     if not disponibles:
         sys.exit("No hay skins con imagen. No se genera nada.")
 
-    carpeta = RAIZ / "publicaciones" / dia.isoformat()
-    carpeta.mkdir(parents=True, exist_ok=True)
-    for viejo in carpeta.glob("*.jpg"):
-        viejo.unlink()
-    puestas = acomodar(disponibles, paginas)
-    total = 1 + max(p for _, p, _, _, _ in puestas)
+    carpeta = preparar(RAIZ / "publicaciones" / dia.isoformat())
     # La fecha que se muestra es la de Nicaragua el día que se publica
     publicacion = dt.datetime.now(ZONA).date()
+    puestas = acomodar(disponibles, paginas)
+    total = 1 + max(p for _, p, _, _, _ in puestas)
     for n in range(total):
         pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
         print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
@@ -331,6 +548,15 @@ def main():
     (carpeta / "datos.json").write_text(
         json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # Si autos o gestos fallan, las skins igual salen
+    for nombre, elegir, por_pagina, dibujar, titulo in (
+            ("autos", elegir_autos, 3, pagina_autos, "🏎️ Autos de la tienda"),
+            ("gestos", lambda d: elegir_gestos(d)[:18], 9, pagina_gestos, "🕺 Gestos y bailes")):
+        try:
+            extra(carpeta / nombre, elegir(datos), por_pagina, dibujar, publicacion, titulo, fotos)
+        except Exception as error:
+            print(f"::warning::No se pudo armar {nombre}: {error}")
+            preparar(carpeta / nombre)
 
 if __name__ == "__main__":
     main()
