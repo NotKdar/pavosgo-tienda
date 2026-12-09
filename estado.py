@@ -1,9 +1,12 @@
-"""Solo lectura: estado de los envíos de hoy en Buffer."""
-import json
-from pathlib import Path
+"""Publica la historia de autos en Facebook si Buffer admite historias."""
+from buffer import pedir, canales, crear
 
-from buffer import pedir
-
-for archivo in sorted(Path("publicaciones").glob("*/buffer.json")):
-    for red, numero in json.loads(archivo.read_text()).items():
-        print("Estado", red, pedir('{ post(input: {id: "%s"}) { status sentAt externalLink error { message } } }' % numero)["post"])
+tipos = [v["name"] for v in pedir('{ __type(name: "PostTypeFacebook") { enumValues { name } } }')["__type"]["enumValues"]]
+print("TIPOS FB", tipos)
+url = "https://raw.githubusercontent.com/NotKdar/pavosgo-tienda/6ce296f86530f33cd6db12508cadbc78ff4a2e0d/historia-autos.jpg"
+if "story" in tipos:
+    for c in canales():
+        if c["service"] == "facebook":
+            print("RESULTADO", crear({"channelId": c["id"], "schedulingType": "automatic", "mode": "shareNow",
+                                       "needsApproval": False, "assets": [{"image": {"url": url}}],
+                                       "metadata": {"facebook": {"type": "story"}}}))
