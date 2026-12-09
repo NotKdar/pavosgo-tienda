@@ -1,23 +1,23 @@
-"""Vuelve a publicar la tienda de hoy con la fecha de Nicaragua."""
+"""Autos con fecha correcta: historia en Facebook y foto en TikTok."""
 import time
 from buffer import pedir, canales, crear
 
-base = "https://raw.githubusercontent.com/NotKdar/pavosgo-tienda/e80982591e40fc9d35019037100905242e726f3d/publicaciones/2026-12-09/"
-texto = open("texto-hoy.txt", encoding="utf-8").read()
+base = "https://raw.githubusercontent.com/NotKdar/pavosgo-tienda/256e0a6eaf2c0c5ddd0048060753eca3b443360f/"
+texto = ("🚗 Autos de Fortnite · 8 de diciembre\n\n¿Cuál te llevás? Escribinos por mensaje.\n\n"
+         "#fortnite #fortnitenicaragua #tiendafortnite #pavos #nicaragua")
 cuales = []
 for c in canales():
-    print("Canal:", c["service"], c["name"], c["isDisconnected"])
-    if c["service"] not in ("facebook", "tiktok", "instagram") or c["isDisconnected"]:
-        continue
-    entrada = {"channelId": c["id"], "text": texto, "schedulingType": "automatic", "mode": "shareNow",
-               "needsApproval": False, "assets": [{"image": {"url": base + n}} for n in ("1.jpg", "2.jpg")]}
+    print("Canal:", c["service"], c["name"])
+    comun = {"channelId": c["id"], "schedulingType": "automatic", "mode": "shareNow", "needsApproval": False}
     if c["service"] == "facebook":
-        entrada["metadata"] = {"facebook": {"type": "post"}}
+        e = {**comun, "assets": [{"image": {"url": base + "historia-autos.jpg"}}],
+             "metadata": {"facebook": {"type": "story"}}}
     elif c["service"] == "tiktok":
-        entrada["metadata"] = {"tiktok": {"title": texto.splitlines()[0]}}
+        e = {**comun, "text": texto, "assets": [{"image": {"url": base + "ejemplo-autos.jpg"}}],
+             "metadata": {"tiktok": {"title": "Autos de Fortnite · 8 de diciembre"}}}
     else:
-        entrada["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
-    numero, error = crear(entrada)
+        continue
+    numero, error = crear(e)
     print("RESULTADO", c["service"], numero, error)
     if numero:
         cuales.append((c["service"], numero))
