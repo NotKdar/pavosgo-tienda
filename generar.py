@@ -320,10 +320,12 @@ def main():
         viejo.unlink()
     puestas = acomodar(disponibles, paginas)
     total = 1 + max(p for _, p, _, _, _ in puestas)
+    # La fecha que se muestra es la de Nicaragua el día que se publica
+    publicacion = dt.datetime.now(ZONA).date()
     for n in range(total):
-        pagina(dia, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
+        pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
         print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
-    (carpeta / "texto.txt").write_text(texto_publicacion(dia), encoding="utf-8")
+    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion), encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
     (carpeta / "datos.json").write_text(
