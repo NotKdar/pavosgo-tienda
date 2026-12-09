@@ -1,4 +1,6 @@
-"""Publica la tienda de hoy en TikTok y Facebook por medio de Buffer.
+"""Publica en Instagram, Facebook y TikTok por medio de Buffer.
+
+Orden: skins, 5 minutos después autos y 5 minutos después gestos.
 
 Con --verificar solo lee los canales: no crea ninguna publicación.
 """
@@ -6,13 +8,17 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import requests
 
 RAIZ = Path(__file__).resolve().parent
+# (nombre, subcarpeta del día)
+PUBLICACIONES = (("skins", "."), ("autos", "autos"), ("gestos", "gestos"))
+SEPARACION = 5 * 60  # segundos entre una publicación y la siguiente
 # Canales permitidos: (red, nombre en Buffer)
-CANALES = {("facebook", "Pavos Go Nicaragua"), ("tiktok", "pavosgonic")}
+CANALES = {("instagram", "pavosgonicaragua"), ("facebook", "pavos go nicaragua"), ("tiktok", "pavosgonic")}
 
 
 def pedir(consulta):
@@ -56,37 +62,54 @@ def crear(entrada):
 
 def publicar():
     base = os.environ["BASE_URL"].rstrip("/")
-    carpeta = RAIZ / "publicaciones" / dt.datetime.now(dt.timezone.utc).date().isoformat()
-    imagenes = sorted(carpeta.glob("*.jpg"))
-    if not imagenes:
+    dia = RAIZ / "publicaciones" / dt.datetime.now(dt.timezone.utc).date().isoformat()
+    if not any(dia.glob("*.jpg")):
         sys.exit("No hay imágenes de la tienda de hoy.")
-    texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
-    registro = carpeta / "buffer.json"
-    hechas = json.loads(registro.read_text()) if registro.exists() else {}
+    mios = [c for c in canales() if (c["service"], c["name"].strip().lower()) in CANALES]
+    for falta in sorted({red for red, _ in CANALES} - {c["service"] for c in mios}):
+        print(f"::warning::No se encontró el canal de {falta} en Buffer.")
+
     fallos = []
-    for canal in canales():
-        red = canal["service"]
-        if (red, canal["name"].strip()) not in CANALES or red in hechas:
+    anterior = None  # cuándo salió la publicación anterior en esta corrida
+    for nombre, subcarpeta in PUBLICACIONES:
+        carpeta = dia / subcarpeta
+        imagenes = sorted(carpeta.glob("*.jpg"))
+        if not imagenes:
+            print("Hoy no hay imágenes de", nombre)
             continue
-        entrada = {
-            "channelId": canal["id"],
-            "text": texto,
-            "schedulingType": "automatic",
-            "mode": "shareNow",
-            "needsApproval": False,
-            "assets": [{"image": {"url": f"{base}/{i.relative_to(RAIZ).as_posix()}"}} for i in imagenes],
-        }
-        if red == "facebook":
-            entrada["metadata"] = {"facebook": {"type": "post"}}
-        else:
-            entrada["metadata"] = {"tiktok": {"title": texto.splitlines()[0]}}
-        numero, error = crear(entrada)
-        if error:
-            fallos.append(f"{red}: {error}")
-        else:
-            hechas[red] = numero
-            registro.write_text(json.dumps(hechas, indent=2))
-            print("Enviada a", red, "con", len(imagenes), "imágenes.")
+        registro = carpeta / "buffer.json"
+        hechas = json.loads(registro.read_text()) if registro.exists() else {}
+        pendientes = [c for c in mios if c["service"] not in hechas]
+        if not pendientes:
+            continue
+        if anterior is not None:
+            time.sleep(max(0, anterior + SEPARACION - time.monotonic()))
+        anterior = time.monotonic()
+        texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
+        urls = [f"{base}/{i.relative_to(RAIZ).as_posix()}" for i in imagenes]
+        for canal in pendientes:
+            red = canal["service"]
+            extra = {"instagram": {"type": "post", "shouldShareToFeed": True},
+                     "facebook": {"type": "post"},
+                     "tiktok": {"title": texto.splitlines()[0]}}[red]
+            try:
+                numero, error = crear({
+                    "channelId": canal["id"],
+                    "text": texto,
+                    "schedulingType": "automatic",
+                    "mode": "shareNow",
+                    "needsApproval": False,
+                    "assets": [{"image": {"url": u}} for u in urls],
+                    "metadata": {red: extra},
+                })
+            except requests.RequestException as problema:
+                numero, error = None, problema
+            if error:
+                fallos.append(f"{nombre} en {red}: {error}")
+            else:
+                hechas[red] = numero
+                registro.write_text(json.dumps(hechas, indent=2))
+                print("Enviada", nombre, "a", red, "con", len(imagenes), "imágenes.")
     if fallos:
         sys.exit("Buffer no aceptó: " + " | ".join(fallos))
 

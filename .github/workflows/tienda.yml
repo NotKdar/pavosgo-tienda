@@ -2,7 +2,14 @@ name: Tienda diaria
 
 on:
   schedule:
-    - cron: "7 0 * * *"    # arranca 6:07 p. m. en Managua; publica 6:30
+    - cron: "7 0 * * *"    # arranca 6:07 p. m. en Managua; publica 6:30, 6:35 y 6:40
+    # Respaldos por si GitHub se atrasa; no repiten lo ya publicado
+    - cron: "17 0 * * *"   # 6:17 p. m.
+    - cron: "27 0 * * *"   # 6:27 p. m.
+    - cron: "47 0 * * *"   # 6:47 p. m.
+    - cron: "17 1 * * *"   # 7:17 p. m.
+    - cron: "17 2 * * *"   # 8:17 p. m.
+    - cron: "17 3 * * *"   # 9:17 p. m.
   workflow_dispatch:
     inputs:
       publicar:
@@ -23,16 +30,29 @@ concurrency:
 jobs:
   tienda:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # lo más nuevo, para ver qué ya se publicó
+      - name: Ver si hoy ya está publicado
+        if: github.event_name == 'schedule'
+        run: |
+          d="publicaciones/$(date -u +%F)"
+          for r in "$d/buffer.json" "$d/autos/buffer.json" "$d/gestos/buffer.json"; do
+            jq -e 'has("instagram") and has("facebook") and has("tiktok")' "$r" >/dev/null 2>&1 || exit 0
+          done
+          echo "YA_PUBLICADO=si" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Generar historias
+        if: env.YA_PUBLICADO != 'si'
+      - name: Generar publicaciones
+        if: env.YA_PUBLICADO != 'si'
         run: python generar.py
       - name: Guardar imágenes
+        if: env.YA_PUBLICADO != 'si'
         run: |
           git config user.name "tienda-bot"
           git config user.email "tienda-bot@users.noreply.github.com"
@@ -41,19 +61,12 @@ jobs:
           git pull --rebase
           git push
       - name: Esperar hasta las 6:30 p. m. de Managua
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' && env.YA_PUBLICADO != 'si'
         run: |
           faltan=$(( $(date -u -d "today 00:30" +%s) - $(date -u +%s) ))
           if [ "$faltan" -gt 0 ]; then sleep "$faltan"; fi
-      - name: Publicar en Instagram
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar)
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-        run: |
-          export BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
-          python publicar.py
-      - name: Publicar en TikTok y Facebook
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar) }}
+      - name: Publicar en Instagram, Facebook y TikTok
+        if: ${{ !cancelled() && env.YA_PUBLICADO != 'si' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar) }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |

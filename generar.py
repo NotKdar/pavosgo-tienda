@@ -1,4 +1,4 @@
-"""Genera el carrusel "Tienda de hoy" de Pavos Go Nicaragua (1080x1350, JPG)."""
+"""Genera las 3 publicaciones diarias de Pavos Go Nicaragua: skins, autos y gestos (1080x1350)."""
 import datetime as dt
 import io
 import json
@@ -428,7 +428,7 @@ def elegir_gestos(datos):
             continue
         # La letra no tiene símbolos como la nota musical
         nombre = "".join(c for c in items[0]["name"] if unicodedata.category(c) != "So").strip()
-        nuevo = {"con_render": bool(render(oferta)), "nombre": nombre, "imagen": imagen, "precio": oferta["finalPrice"],
+        nuevo = {"nombre": nombre, "imagen": imagen, "precio": oferta["finalPrice"],
                  "sale": fecha(oferta["outDate"]), "entra": fecha(oferta["inDate"])}
         if nuevo["nombre"] not in gestos or nuevo["precio"] < gestos[nuevo["nombre"]]["precio"]:
             gestos[nuevo["nombre"]] = nuevo
@@ -490,6 +490,30 @@ def descargar_foto(url):
     return Image.open(io.BytesIO(r.content))
 
 
+def preparar(carpeta):
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for viejo in carpeta.glob("*.jpg"):
+        viejo.unlink()
+    return carpeta
+
+
+def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
+    """Publicación de autos o gestos. Si no hay nada ese día, no deja imágenes."""
+    preparar(carpeta)
+    listos = []
+    for a in lista:
+        try:
+            fotos[a["imagen"]] = descargar_foto(a["imagen"])
+            listos.append(a)
+        except Exception as error:
+            print(f"Sin imagen para {a['nombre']}: {error}")
+    for n in range(0, len(listos), por_pagina):
+        destino = carpeta / f"{n // por_pagina + 1}.jpg"
+        dibujar(publicacion, listos[n:n + por_pagina], fotos).save(destino, quality=92)
+        print("Creada", destino.relative_to(RAIZ))
+    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo), encoding="utf-8")
+
+
 def main():
     datos = descargar_tienda()
     dia = fecha(datos["date"]).date()
@@ -510,42 +534,29 @@ def main():
     if not disponibles:
         sys.exit("No hay skins con imagen. No se genera nada.")
 
-    # PILOTO: las tres publicaciones, en una carpeta aparte
-    carpeta = RAIZ / "publicaciones" / "piloto"
-    carpeta.mkdir(parents=True, exist_ok=True)
+    carpeta = preparar(RAIZ / "publicaciones" / dia.isoformat())
+    # La fecha que se muestra es la de Nicaragua el día que se publica
     publicacion = dt.datetime.now(ZONA).date()
     puestas = acomodar(disponibles, paginas)
     total = 1 + max(p for _, p, _, _, _ in puestas)
     for n in range(total):
-        pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"skins-{n + 1}.jpg", quality=92)
+        pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
+        print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
+    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion), encoding="utf-8")
+    resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
+               for c in disponibles]
+    (carpeta / "datos.json").write_text(
+        json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    def con_foto(lista):
-        listos = []
-        for a in lista:
-            try:
-                fotos[a["imagen"]] = descargar_foto(a["imagen"])
-                listos.append(a)
-            except Exception as error:
-                print(f"Sin imagen para {a['nombre']}: {error}")
-        return listos
-
-    autos = con_foto(elegir_autos(datos))
-    if autos:
-        pagina_autos(publicacion, autos, fotos).save(carpeta / "autos.jpg", quality=92)
-    todos = elegir_gestos(datos)
-    gestos = con_foto(todos[:18])
-    for n in range(0, len(gestos), 9):
-        pagina_gestos(publicacion, gestos[n:n + 9], fotos).save(
-            carpeta / f"gestos-{n // 9 + 1}.jpg", quality=92)
-    for nombre, titulo in (("skins", "🛒 Skins de la tienda"), ("autos", "🏎️ Autos de la tienda"),
-                           ("gestos", "🕺 Gestos y bailes")):
-        (carpeta / f"texto-{nombre}.txt").write_text(
-            texto_publicacion(publicacion, titulo), encoding="utf-8")
-    (carpeta / "resumen.json").write_text(json.dumps(
-        {"skins": len(disponibles), "gestos_en_tienda": len(todos),
-         "autos": [[a["nombre"], a["precio"]] for a in autos],
-         "gestos": [[g["nombre"], g["precio"], g["con_render"]] for g in gestos]},
-        ensure_ascii=False, indent=2), encoding="utf-8")
+    # Si autos o gestos fallan, las skins igual salen
+    for nombre, elegir, por_pagina, dibujar, titulo in (
+            ("autos", elegir_autos, 3, pagina_autos, "🏎️ Autos de la tienda"),
+            ("gestos", lambda d: elegir_gestos(d)[:18], 9, pagina_gestos, "🕺 Gestos y bailes")):
+        try:
+            extra(carpeta / nombre, elegir(datos), por_pagina, dibujar, publicacion, titulo, fotos)
+        except Exception as error:
+            print(f"::warning::No se pudo armar {nombre}: {error}")
+            preparar(carpeta / nombre)
 
 if __name__ == "__main__":
     main()
