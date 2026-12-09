@@ -17,3 +17,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python ejemplo_autos.py
+      - name: Guardar el ejemplo en la rama de prueba
+        run: |
+          git config user.name "tienda-bot"
+          git config user.email "tienda-bot@users.noreply.github.com"
+          git add -f *.png *.jpg 2>/dev/null || true
+          git commit -m "Ejemplo de autos"
+          git push
