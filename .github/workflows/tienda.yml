@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publicar:
-        description: "Publicar en Instagram"
+        description: "Publicar"
         type: boolean
         default: false
   push:
@@ -52,6 +52,13 @@ jobs:
         run: |
           export BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
           python publicar.py
+      - name: Publicar en TikTok y Facebook
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar) }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          export BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
+          python buffer.py
       - name: Registrar lo publicado
         if: always() && github.ref == 'refs/heads/main'
         run: |
