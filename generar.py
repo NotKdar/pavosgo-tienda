@@ -1,8 +1,10 @@
 """Genera las 3 publicaciones diarias de Pavos Go Nicaragua: skins, autos y gestos (1080x1350)."""
 import datetime as dt
 import io
+import html
 import json
 import random
+import re
 import sys
 import time
 import unicodedata
@@ -61,6 +63,53 @@ def disfraces(oferta):
     return list(vistos.values())
 
 
+GG = "https://fortnite.gg/shop"
+CABECERA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+
+
+def clave(texto):
+    """Nombre sin acentos, mayúsculas ni signos, para comparar entre sitios."""
+    texto = unicodedata.normalize("NFKD", texto)
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in texto if not unicodedata.combining(c)).lower())
+
+
+def popularidad():
+    """Qué tan deseado es cada ítem según Fortnite.GG: {nombre: puntaje}. Vacío si falla.
+
+    Puntaje: las más vendidas del día (pestaña Best Sellers) valen más de 2; el resto
+    va de 0 a 1 según la calificación de la comunidad (votos), suavizada para que
+    pocas votaciones no la inflen.
+    """
+    try:
+        r = requests.get(GG, headers=CABECERA, timeout=30)
+        r.raise_for_status()
+        puntos = {}
+        for trozo in r.text.split("<div class='fn-item'>")[1:]:
+            n = re.search(r"class='fn-item-name'>([^<]*)<", trozo)
+            v = re.search(r"data-total='(\d+)' data-sum='(\d+)'", trozo)
+            if n and v:
+                total, suma = int(v.group(1)), int(v.group(2))
+                puntos[clave(html.unescape(n.group(1)))] = (suma + 400) / (4 * (total + 200))
+        b = requests.get(GG, params={"type": "bestsellers"}, headers=CABECERA, timeout=30)
+        b.raise_for_status()
+        vendidos = [clave(html.unescape(x)) for x in re.findall(r"class='fn-item-name'>([^<]*)<", b.text)]
+        for i, nombre in enumerate(vendidos):
+            puntos[nombre] = 2 + (len(vendidos) - i) / 100
+        print(f"Fortnite.GG: {len(puntos)} ítems con calificación, {len(vendidos)} más vendidos.")
+        return puntos
+    except Exception as error:
+        print(f"::warning::Sin datos de popularidad de Fortnite.GG ({error}); orden normal.")
+        return {}
+
+
+def deseo(c, puntos):
+    """Puntaje de una casilla (un lote usa el mejor de sus skins); None si no se encontró."""
+    nombres = [c["nombre"]] + (c.get("trae") or [])
+    vistos = [puntos[clave(n)] for n in nombres if clave(n) in puntos]
+    return max(vistos) if vistos else None
+
+
 def elegir_casillas(datos):
     """Arma las casillas: skins sueltas y lotes que traen dos o más skins.
 
@@ -116,8 +165,20 @@ def elegir_casillas(datos):
         con_lote = any(c.get("con_lote") for c in grupo)
         sin_estreno = not any(c["estreno"] for c in grupo)
         return (sin_estreno, parte_de_hoy == 0, parte_de_hoy < 1, not coleccion, not con_lote, -parte_de_hoy, numero)
-    return [c for numero in sorted(secciones, key=prioridad)
-            for c in sorted(secciones[numero], key=lambda c: (c["tipo"] != "lote", c["nombre"]))]
+    orden = [c for numero in sorted(secciones, key=prioridad)
+             for c in sorted(secciones[numero], key=lambda c: (c["tipo"] != "lote", c["nombre"]))]
+
+    # Lo nuevo de hoy va primero; debajo, las más deseadas según Fortnite.GG
+    puntos = popularidad()
+    if not puntos:
+        return orden
+    nuevas = [c for c in orden if c["estreno"] or c["entra"].date() == hoy]
+    resto = [c for c in orden if not (c["estreno"] or c["entra"].date() == hoy)]
+    valor = {id(c): deseo(c, puntos) for c in resto}
+    print("Skins con puntaje de popularidad:", sum(v is not None for v in valor.values()), "de", len(resto))
+    posicion = {id(c): i for i, c in enumerate(resto)}
+    resto.sort(key=lambda c: (valor[id(c)] is None, -(valor[id(c)] or 0), posicion[id(c)]))
+    return nuevas + resto
 
 
 def espacios(casillas):
