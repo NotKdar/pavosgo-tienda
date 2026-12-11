@@ -2,6 +2,7 @@
 import datetime as dt
 import io
 import json
+import random
 import sys
 import time
 import unicodedata
@@ -288,7 +289,38 @@ def pagina(dia, puestas, fotos, numero, total):
     return cerrar(img)
 
 
-def elegir_autos(datos, cuantos=3):
+def nombres_de_ayer(dia, nombre):
+    """Nombres (en orden) que salieron en el día anterior; vacío si no hay registro."""
+    archivo = RAIZ / "publicaciones" / (dia - dt.timedelta(days=1)).isoformat() / nombre / "datos.json"
+    try:
+        return json.loads(archivo.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def orden_distinto(lista, ayer, fijos, semilla):
+    """Si los repetidos de ayer salen en el mismo orden, los baraja (deja `fijos` al inicio)."""
+    nombres = {x["nombre"] for x in lista}
+    comunes = [n for n in ayer if n in nombres]
+    if len(comunes) < 2:
+        return lista
+
+    def relativo(l):
+        return [x["nombre"] for x in l if x["nombre"] in set(comunes)]
+    if relativo(lista) != comunes:
+        return lista
+    rng = random.Random(semilla)
+    for inicio in (fijos, 0):
+        for _ in range(30):
+            cola = lista[inicio:]
+            rng.shuffle(cola)
+            nueva = lista[:inicio] + cola
+            if relativo(nueva) != comunes:
+                return nueva
+    return lista
+
+
+def elegir_autos(datos, cuantos=3, ayer=()):
     """Hasta 3 carrocerías de la tienda: primero las que entraron hoy."""
     hoy = fecha(datos["date"]).date()
     autos = {}
@@ -307,7 +339,12 @@ def elegir_autos(datos, cuantos=3):
         if auto["name"] not in autos or nuevo["precio"] < autos[auto["name"]]["precio"]:
             autos[auto["name"]] = nuevo
     orden = sorted(autos.values(), key=lambda a: (a["entra"].date() != hoy, -a["precio"], a["nombre"]))
-    return orden[:cuantos]
+    # Los que ya salieron ayer se cambian por otros; si no alcanzan, se repiten con otro orden
+    nuevos = [a for a in orden if a["nombre"] not in ayer]
+    repetidos = [a for a in orden if a["nombre"] in ayer]
+    elegidos = (nuevos + repetidos)[:cuantos]
+    fijos = sum(a["nombre"] not in ayer for a in elegidos)
+    return orden_distinto(elegidos, list(ayer), fijos, hoy.isoformat())
 
 
 def contener(imagen, ancho, alto):
@@ -523,6 +560,8 @@ def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
         destino = carpeta / f"{n // por_pagina + 1}.jpg"
         dibujar(publicacion, listos[n:n + por_pagina], fotos).save(destino, quality=92)
         print("Creada", destino.relative_to(RAIZ))
+    (carpeta / "datos.json").write_text(
+        json.dumps([a["nombre"] for a in listos], ensure_ascii=False), encoding="utf-8")
     if listos:
         agregar_cierre(carpeta)
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo), encoding="utf-8")
@@ -564,9 +603,17 @@ def main():
         json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Si autos o gestos fallan, las skins igual salen
+    ayer_autos = nombres_de_ayer(dia, "autos")
+    ayer_gestos = nombres_de_ayer(dia, "gestos")
+
+    def gestos_de_hoy(d):
+        elegidos = elegir_gestos(d)[:18]
+        de_hoy = sum(g["entra"].date() == dia for g in elegidos)
+        return orden_distinto(elegidos, ayer_gestos, de_hoy, dia.isoformat())
+
     for nombre, elegir, por_pagina, dibujar, titulo in (
-            ("autos", elegir_autos, 3, pagina_autos, "🏎️ Autos de la tienda"),
-            ("gestos", lambda d: elegir_gestos(d)[:18], 9, pagina_gestos, "🕺 Gestos y bailes")):
+            ("autos", lambda d: elegir_autos(d, ayer=ayer_autos), 3, pagina_autos, "🏎️ Autos de la tienda"),
+            ("gestos", gestos_de_hoy, 9, pagina_gestos, "🕺 Gestos y bailes")):
         try:
             extra(carpeta / nombre, elegir(datos), por_pagina, dibujar, publicacion, titulo, fotos)
         except Exception as error:
