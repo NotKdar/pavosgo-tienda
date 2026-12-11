@@ -490,6 +490,18 @@ def descargar_foto(url):
     return Image.open(io.BytesIO(r.content))
 
 
+def agregar_cierre(carpeta):
+    """Pone la imagen "Síguenos en nuestras redes" como última del carrusel."""
+    cierre = RAIZ / "marca" / "seguir.jpg"
+    if not cierre.exists():
+        print("::warning::Falta marca/seguir.jpg; el carrusel sale sin imagen de cierre.")
+        return
+    n = len(list(carpeta.glob("*.jpg"))) + 1
+    destino = carpeta / f"{n}.jpg"
+    destino.write_bytes(cierre.read_bytes())
+    print("Creada", destino.relative_to(RAIZ), "(cierre)")
+
+
 def preparar(carpeta):
     carpeta.mkdir(parents=True, exist_ok=True)
     for viejo in carpeta.glob("*.jpg"):
@@ -511,6 +523,8 @@ def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
         destino = carpeta / f"{n // por_pagina + 1}.jpg"
         dibujar(publicacion, listos[n:n + por_pagina], fotos).save(destino, quality=92)
         print("Creada", destino.relative_to(RAIZ))
+    if listos:
+        agregar_cierre(carpeta)
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo), encoding="utf-8")
 
 
@@ -542,6 +556,7 @@ def main():
     for n in range(total):
         pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
         print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
+    agregar_cierre(carpeta)
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion), encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
