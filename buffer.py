@@ -3,6 +3,7 @@
 Orden: skins, 5 minutos después autos y 5 minutos después gestos.
 
 Con --verificar solo lee los canales: no crea ninguna publicación.
+TikTok no se publica sábado ni domingo (en Managua): eso se hace a mano.
 """
 import datetime as dt
 import json
@@ -10,15 +11,23 @@ import os
 import sys
 import time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
 RAIZ = Path(__file__).resolve().parent
+ZONA = ZoneInfo("America/Managua")
 # (nombre, subcarpeta del día)
 PUBLICACIONES = (("skins", "."), ("autos", "autos"), ("gestos", "gestos"))
 SEPARACION = 5 * 60  # segundos entre una publicación y la siguiente
 # Canales permitidos: (red, nombre en Buffer)
 CANALES = {("instagram", "pavosgonicaragua"), ("facebook", "pavos go nicaragua"), ("tiktok", "pavosgonic")}
+
+
+def fin_de_semana(ahora=None):
+    """Sábado o domingo en Managua (el día en que corre la publicación)."""
+    ahora = (ahora or dt.datetime.now(ZONA)).astimezone(ZONA)
+    return ahora.weekday() >= 5
 
 
 def pedir(consulta):
@@ -79,6 +88,10 @@ def publicar():
             continue
         registro = carpeta / "buffer.json"
         hechas = json.loads(registro.read_text()) if registro.exists() else {}
+        if "tiktok" not in hechas and fin_de_semana():
+            # Queda registrado para que el día cuente como completo sin TikTok
+            hechas["tiktok"] = "omitido"
+            registro.write_text(json.dumps(hechas, indent=2))
         pendientes = [c for c in mios if c["service"] not in hechas]
         if not pendientes:
             continue
