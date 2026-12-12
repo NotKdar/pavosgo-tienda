@@ -3,7 +3,8 @@
 Orden: skins, 5 minutos después autos y 5 minutos después gestos.
 
 Con --verificar solo lee los canales: no crea ninguna publicación.
-TikTok no se publica sábado ni domingo (en Managua): eso se hace a mano.
+TikTok: entre semana sale un solo video del día (video.py). Sábado y domingo no sale
+TikTok (eso se hace a mano).
 """
 import datetime as dt
 import json
@@ -92,7 +93,7 @@ def publicar():
             # Queda registrado para que el día cuente como completo sin TikTok
             hechas["tiktok"] = "omitido"
             registro.write_text(json.dumps(hechas, indent=2))
-        pendientes = [c for c in mios if c["service"] not in hechas]
+        pendientes = [c for c in mios if c["service"] not in hechas and c["service"] != "tiktok"]
         if not pendientes:
             continue
         if anterior is not None:
@@ -123,8 +124,54 @@ def publicar():
                 hechas[red] = numero
                 registro.write_text(json.dumps(hechas, indent=2))
                 print("Enviada", nombre, "a", red, "con", len(imagenes), "imágenes.")
+    publicar_video(dia, base, mios, fallos)
     if fallos:
         sys.exit("Buffer no aceptó: " + " | ".join(fallos))
+
+
+def publicar_video(dia, base, mios, fallos):
+    """TikTok: un solo video del día, entre semana. Queda anotado en los tres registros."""
+    registros = [dia / "buffer.json", dia / "autos" / "buffer.json", dia / "gestos" / "buffer.json"]
+    registros = [r for r in registros if r.parent.exists()]
+    estados = {r: (json.loads(r.read_text()) if r.exists() else {}) for r in registros}
+
+    def anotar(valor):
+        for r, e in estados.items():
+            e["tiktok"] = valor
+            r.write_text(json.dumps(e, indent=2))
+
+    if all("tiktok" in e for e in estados.values()):
+        return
+    if fin_de_semana():
+        anotar("omitido")
+        return
+    canal = [c for c in mios if c["service"] == "tiktok"]
+    video = dia / "video.mp4"
+    if not canal:
+        print("::warning::No se encontró el canal de TikTok en Buffer.")
+        return
+    if not video.exists():
+        print("::warning::No hay video.mp4 de hoy; TikTok no se publica esta corrida.")
+        return
+    texto = (dia / "texto.txt").read_text(encoding="utf-8")
+    url = f"{base}/{video.relative_to(RAIZ).as_posix()}"
+    try:
+        numero, error = crear({
+            "channelId": canal[0]["id"],
+            "text": texto,
+            "schedulingType": "automatic",
+            "mode": "shareNow",
+            "needsApproval": False,
+            "assets": [{"video": {"url": url}}],
+            "metadata": {"tiktok": {"title": texto.splitlines()[0]}},
+        })
+    except requests.RequestException as problema:
+        numero, error = None, problema
+    if error:
+        fallos.append(f"video en tiktok: {error}")
+    else:
+        anotar(numero)
+        print("Enviado video a tiktok.")
 
 
 def main():

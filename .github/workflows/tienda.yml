@@ -51,6 +51,11 @@ jobs:
       - name: Generar publicaciones
         if: env.YA_PUBLICADO != 'si'
         run: python generar.py
+      - name: Crear video para TikTok
+        # Si falla, TikTok no sale hoy y se reintenta en la siguiente corrida; Instagram y Facebook no se afectan
+        continue-on-error: true
+        if: env.YA_PUBLICADO != 'si'
+        run: python video.py
       - name: Guardar imágenes
         if: env.YA_PUBLICADO != 'si'
         run: |
