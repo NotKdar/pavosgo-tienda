@@ -51,3 +51,30 @@ Todo corre solo en GitHub Actions y Buffer. No depende de ninguna conversación 
 ## Métricas
 
 Plantilla semanal en el Proyecto de Claude: `claude/metricas-semanales.md` (Metricool, marca 8659644). Metricool todavía no devuelve datos de Instagram.
+
+## Historial y pendientes (rescatado de los documentos anteriores)
+
+**Marca y cuentas**
+- Negocio: Pavos Go Nicaragua. Vende V-Bucks de Fortnite, pases de batalla y skins en Nicaragua.
+- Instagram @pavosgonicaragua (cuenta Business), Facebook "Pavos Go Nicaragua", TikTok @pavosgonic.
+- Tono: español cercano, voseo.
+
+**Decisiones y hechos clave**
+- **8 dic 2026:** Meta bloqueó la app de la API de Instagram (error 5258005). Por eso Instagram sale por Buffer. `publicar.py` quedó eliminado.
+- **Horario:** el disparador de GitHub no arrancó a tiempo el 8 de diciembre. Se agregó el reloj externo (cron-job.org) y los respaldos.
+- **Skins:** 74 casillas en la tienda, 29 mostradas en 2 imágenes el 8 de diciembre. Se decidió quedarse con 2 imágenes "a ver cómo nos va". Revisar a las dos semanas. Idea para después: una tercera imagen si la gente pregunta por skins que no aparecen. No hay estudios que midan ventas según cantidad de imágenes; una fuente general (FeedHive) sugiere que 3 a 5 imágenes rinden mejor que 2.
+- **TikTok:** la API no publica historias. Los sonidos de tendencia solo se agregan en la app. Para cuentas Business hay una biblioteca de música comercial.
+- **Metricool** (marca 8659644): se usa para historias de Instagram. Hay 15 historias "Recarga" programadas del 16 al 30 de diciembre a las 8 p. m.
+- **Instagram:** 53 seguidores el 6 de diciembre. Sin métricas de publicaciones al principio.
+
+**Pendientes que no son técnicos**
+- Número de WhatsApp de atención.
+- Montos del programa de fidelidad.
+- Respuestas automáticas en mensajes.
+- Calendario de contenido más allá de la tienda diaria.
+- Optimizar el perfil de Instagram.
+- Logo en alta resolución (2048x2048) hecho, pero todavía no usado en las publicaciones.
+
+**Vencimientos**
+- Token `reloj-pavosgo` (GitHub): creado el 8 de diciembre de 2026, vence cerca de un año después.
+- `IG_TOKEN` (Meta): vence a inicios de febrero de 2027. Ya no se usa, así que se puede ignorar.
