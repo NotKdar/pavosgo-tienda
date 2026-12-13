@@ -576,15 +576,23 @@ def pagina_gestos(dia, gestos, fotos):
     return cerrar(img)
 
 
-def llegan_hoy(nombres):
-    """Frase para lo que entra hoy: 'PO llega hoy…' o 'A, B y C llegan hoy…'."""
-    if not nombres:
-        return ""
+def unir(nombres):
+    """'A', 'A y B' o 'A, B y N más' (sin alargar el texto con muchos nombres)."""
     if len(nombres) == 1:
-        return f"🆕 {nombres[0]} llega hoy a la tienda de Fortnite\n\n"
-    if len(nombres) > 3:  # muchos a la vez: no alargar el texto
-        return f"🆕 {nombres[0]}, {nombres[1]} y {len(nombres) - 2} más llegan hoy a la tienda de Fortnite\n\n"
-    return f"🆕 {', '.join(nombres[:-1])} y {nombres[-1]} llegan hoy a la tienda de Fortnite\n\n"
+        return nombres[0]
+    if len(nombres) > 3:
+        return f"{nombres[0]}, {nombres[1]} y {len(nombres) - 2} más"
+    return f"{', '.join(nombres[:-1])} y {nombres[-1]}"
+
+
+# Frases aprobadas por el dueño (13 dic). Se rotan según el día.
+APERTURA_HOY = "Esto es lo que trae la tienda de hoy:"
+APERTURA_NUEVAS = "Nuevas en la tienda de Fortnite: {nuevas}."
+CIERRES = [
+    "Si te gusta alguna, escribinos y te ayudamos.",
+    "Escribinos y te decimos cómo llevártela.",
+    "Pedí la tuya por mensaje.",
+]
 
 
 def alt_texto(descripcion, nombres):
@@ -594,10 +602,20 @@ def alt_texto(descripcion, nombres):
 
 
 def texto_publicacion(dia, titulo="🛒 Skins de la tienda", destacados=None):
+    """Texto de la publicación. Si hay novedades, la apertura las nombra."""
+    indice = dia.toordinal()
+    nuevas = destacados or []
+    # Con novedades se alterna entre las dos aperturas; sin novedades, la general
+    apertura = APERTURA_NUEVAS.format(nuevas=unir(nuevas)) if nuevas and indice % 2 == 1 else APERTURA_HOY
+    cierre = CIERRES[indice % len(CIERRES)]
+    # Si la apertura ya nombra lo nuevo, no se repite con la línea 🆕
+    aviso = "" if apertura != APERTURA_HOY and nuevas else (
+        f"🆕 {unir(nuevas)} llega{'n' if len(nuevas) > 1 else ''} hoy a la tienda de Fortnite\n\n" if nuevas else "")
     return (
         f"{titulo} · {dia.day} de {MESES[dia.month - 1]}\n\n"
-        + llegan_hoy(destacados or [])
-        + "¿Cuál te llevás? Escribinos por mensaje.\n"
+        f"{apertura}\n\n"
+        + aviso
+        + f"{cierre}\n"
         "⚡ Entrega en menos de 24 hrs\n"
         "💳 PayPal, transferencia o depósito\n"
         "⏳ En tu primera compra hay una espera de 48 hrs por regla del juego\n\n"
