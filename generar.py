@@ -641,6 +641,12 @@ def preparar(carpeta):
     return carpeta
 
 
+def llega_hoy(oferta, dia):
+    """La tienda entra a las 00:00 UTC, que en Nicaragua es las 18:00 del día anterior.
+    Por eso la fecha se compara en hora de Managua, no en UTC."""
+    return oferta["entra"].astimezone(ZONA).date() == dia
+
+
 def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
     """Publicación de autos o gestos. Si no hay nada ese día, no deja imágenes."""
     preparar(carpeta)
@@ -659,7 +665,7 @@ def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
         json.dumps([a["nombre"] for a in listos], ensure_ascii=False), encoding="utf-8")
     if listos:
         agregar_cierre(carpeta)
-    nuevos = [a["nombre"] for a in listos if a["entra"].date() == publicacion]
+    nuevos = [a["nombre"] for a in listos if llega_hoy(a, publicacion)]
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo, nuevos), encoding="utf-8")
 
 
@@ -692,7 +698,7 @@ def main():
         pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
         print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
     agregar_cierre(carpeta)
-    nuevas = [c["nombre"] for c in disponibles if c["entra"].date() == publicacion]
+    nuevas = [c["nombre"] for c in disponibles if llega_hoy(c, publicacion)]
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, destacados=nuevas), encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
