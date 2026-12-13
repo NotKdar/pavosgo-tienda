@@ -101,21 +101,30 @@ def publicar():
         anterior = time.monotonic()
         texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
         urls = [f"{base}/{i.relative_to(RAIZ).as_posix()}" for i in imagenes]
+        alt = (carpeta / "alt.txt").read_text(encoding="utf-8").strip() if (carpeta / "alt.txt").exists() else ""
         for canal in pendientes:
             red = canal["service"]
             extra = {"instagram": {"type": "post", "shouldShareToFeed": True},
                      "facebook": {"type": "post"},
                      "tiktok": {"title": texto.splitlines()[0]}}[red]
-            try:
-                numero, error = crear({
+
+            def payload(con_alt):
+                return {
                     "channelId": canal["id"],
                     "text": texto,
                     "schedulingType": "automatic",
                     "mode": "shareNow",
                     "needsApproval": False,
-                    "assets": [{"image": {"url": u}} for u in urls],
+                    "assets": [{"image": {"url": u, **({"altText": alt} if con_alt and alt else {})}}
+                               for u in urls],
                     "metadata": {red: extra},
-                })
+                }
+            try:
+                numero, error = crear(payload(True))
+                if error and alt:
+                    # Si Buffer no acepta el texto alternativo, se publica igual sin él
+                    print("::warning::Buffer no aceptó el texto alternativo:", error)
+                    numero, error = crear(payload(False))
             except requests.RequestException as problema:
                 numero, error = None, problema
             if error:

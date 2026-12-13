@@ -247,6 +247,13 @@ def fondo():
     return img
 
 
+def valores(imagen):
+    """Píxeles de una imagen de una banda (compatible con Pillow nuevo y viejo)."""
+    if hasattr(imagen, "get_flattened_data"):
+        return list(imagen.get_flattened_data())
+    return list(imagen.getdata())
+
+
 def degradado(ancho, alto):
     columna = Image.new("RGBA", (1, alto))
     for y in range(alto):
@@ -267,7 +274,7 @@ def recortar(imagen, ancho, alto, visible):
     imagen = imagen.resize((max(1, round(imagen.width * escala)),
                             max(1, round(imagen.height * escala))), Image.LANCZOS)
     # Centrar por donde está el cuerpo, no por el borde de la imagen
-    columnas = list(imagen.getchannel("A").resize((imagen.width, 1), Image.BOX).getdata())
+    columnas = valores(imagen.getchannel("A").resize((imagen.width, 1), Image.BOX))
     centro = sum(x * v for x, v in enumerate(columnas)) / (sum(columnas) or 1)
     x = round(ancho / 2 - centro)
     if imagen.width >= ancho:
@@ -420,7 +427,7 @@ def contener(imagen, ancho, alto):
     # Las imágenes de autos vienen cortadas a la derecha: difuminar ese borde
     alfa = imagen.getchannel("A")
     corte = alfa.crop((imagen.width - 2, 0, imagen.width, imagen.height))
-    if sum(v > 128 for v in corte.getdata()) > imagen.height * 0.3:
+    if sum(v > 128 for v in valores(corte)) > imagen.height * 0.3:
         zona = round(imagen.width * 0.22)
         rampa = Image.new("L", (imagen.width, 1), 255)
         for i in range(zona):
@@ -569,10 +576,28 @@ def pagina_gestos(dia, gestos, fotos):
     return cerrar(img)
 
 
-def texto_publicacion(dia, titulo="🛒 Skins de la tienda"):
+def llegan_hoy(nombres):
+    """Frase para lo que entra hoy: 'PO llega hoy…' o 'A, B y C llegan hoy…'."""
+    if not nombres:
+        return ""
+    if len(nombres) == 1:
+        return f"🆕 {nombres[0]} llega hoy a la tienda de Fortnite\n\n"
+    if len(nombres) > 3:  # muchos a la vez: no alargar el texto
+        return f"🆕 {nombres[0]}, {nombres[1]} y {len(nombres) - 2} más llegan hoy a la tienda de Fortnite\n\n"
+    return f"🆕 {', '.join(nombres[:-1])} y {nombres[-1]} llegan hoy a la tienda de Fortnite\n\n"
+
+
+def alt_texto(descripcion, nombres):
+    """Texto alternativo para accesibilidad: qué se ve en la imagen."""
+    texto = f"{descripcion}: {', '.join(nombres)}." if nombres else f"{descripcion}."
+    return texto[:900]
+
+
+def texto_publicacion(dia, titulo="🛒 Skins de la tienda", destacados=None):
     return (
         f"{titulo} · {dia.day} de {MESES[dia.month - 1]}\n\n"
-        "¿Cuál te llevás? Escribinos por mensaje.\n"
+        + llegan_hoy(destacados or [])
+        + "¿Cuál te llevás? Escribinos por mensaje.\n"
         "⚡ Entrega en menos de 24 hrs\n"
         "💳 PayPal, transferencia o depósito\n"
         "⏳ En tu primera compra hay una espera de 48 hrs por regla del juego\n\n"
@@ -625,7 +650,11 @@ def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
         json.dumps([a["nombre"] for a in listos], ensure_ascii=False), encoding="utf-8")
     if listos:
         agregar_cierre(carpeta)
-    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo), encoding="utf-8")
+    nuevos = [a["nombre"] for a in listos if a["entra"].date() == publicacion]
+    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo, nuevos), encoding="utf-8")
+    (carpeta / "alt.txt").write_text(
+        alt_texto(f"Imágenes de {titulo.split(' ', 1)[-1].lower()} de la tienda de Fortnite de hoy",
+                  [a["nombre"] for a in listos]), encoding="utf-8")
 
 
 def main():
@@ -657,7 +686,11 @@ def main():
         pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
         print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
     agregar_cierre(carpeta)
-    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion), encoding="utf-8")
+    nuevas = [c["nombre"] for c in disponibles if c["entra"].date() == publicacion]
+    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, destacados=nuevas), encoding="utf-8")
+    (carpeta / "alt.txt").write_text(
+        alt_texto("Skins de la tienda de Fortnite de hoy", [c["nombre"] for c in disponibles]),
+        encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
     (carpeta / "datos.json").write_text(

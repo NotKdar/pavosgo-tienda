@@ -69,6 +69,10 @@ jobs:
         continue-on-error: true
         if: env.YA_PUBLICADO != 'si'
         run: python video.py
+      - name: Limpiar publicaciones viejas
+        continue-on-error: true
+        if: env.YA_PUBLICADO != 'si'
+        run: python limpieza.py
       - name: Guardar imágenes
         if: env.YA_PUBLICADO != 'si'
         run: |
