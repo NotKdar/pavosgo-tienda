@@ -56,6 +56,14 @@ jobs:
         continue-on-error: true
         if: env.YA_PUBLICADO != 'si'
         run: python formato_tiktok.py "publicaciones/$(date -u +%F)"
+      - name: Instalar ffmpeg
+        # El runner de GitHub no trae ffmpeg en el PATH; sin esto el video nunca se crea
+        continue-on-error: true
+        if: env.YA_PUBLICADO != 'si'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
       - name: Crear video para TikTok
         # Si falla, TikTok no sale hoy y se reintenta en la siguiente corrida; Instagram y Facebook no se afectan
         continue-on-error: true
