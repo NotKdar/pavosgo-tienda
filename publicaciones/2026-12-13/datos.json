@@ -1,0 +1,336 @@
+[
+  {
+    "estreno": true,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 47,
+    "tipo": "skin",
+    "nombre": "Theodore Peterson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_larkearwig/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 4000,
+    "normal": 7700,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 24,
+    "tipo": "lote",
+    "nombre": "Kung Fu Panda Bundle",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/39d2d5b55824baf5/renderimage_0.png",
+    "trae": [
+      "Po",
+      "Maestra tigresa",
+      "Tai Lung"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 24,
+    "tipo": "skin",
+    "nombre": "Maestra tigresa",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_filtersamba/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 24,
+    "tipo": "skin",
+    "nombre": "Po",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_geoidtusk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 24,
+    "tipo": "skin",
+    "nombre": "Tai Lung",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_matchhockey/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 32,
+    "tipo": "skin",
+    "nombre": "Piegrande",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_463_athena_commando_m_hairy/featured.png",
+    "con_lote": 1500
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 36,
+    "tipo": "skin",
+    "nombre": "Destrozaolas",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_817_athena_commando_m_dirtydocks/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 36,
+    "tipo": "skin",
+    "nombre": "Surfera",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_606_athena_commando_f_jetski/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 36,
+    "tipo": "skin",
+    "nombre": "Takumi de las mareas",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_moonsatellite/featured.png",
+    "con_lote": 1700
+  },
+  {
+    "estreno": false,
+    "precio": 4000,
+    "normal": 7100,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "lote",
+    "nombre": "Lote BLEACH",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/9d9ad5c99bf73c8f/renderimage_0.png",
+    "trae": [
+      "Ichigo Kurosaki",
+      "Rukia Kuchiki",
+      "Orihime Inoue",
+      "Uryū Ishida"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Ichigo Kurosaki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_lattestir/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3200,
+    "normal": 6200,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-11T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "lote",
+    "nombre": "Lote Post Malone",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/26a1c5e283a874d2/renderimage_0.png",
+    "trae": [
+      "Post Malone",
+      "Young Stoney"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-11T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "skin",
+    "nombre": "Post Malone",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_hotranchpit/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Orihime Inoue",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_tameeagle/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Rukia Kuchiki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_majorspeech/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 5100,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "lote",
+    "nombre": "Lote Yoruichi Shihoin y Kisuke Urahara",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/082813bc90c613bd/renderimage_0.png",
+    "trae": [
+      "Yoruichi Shihoin",
+      "Kisuke Urahara"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Yoruichi Shihoin",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_shovelcrop/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-10T00:00:00+00:00",
+    "seccion": 50,
+    "tipo": "skin",
+    "nombre": "Soul",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_subtlesilly/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-10T00:00:00+00:00",
+    "seccion": 50,
+    "tipo": "skin",
+    "nombre": "Perlica",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_graphshook/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-10T00:00:00+00:00",
+    "seccion": 50,
+    "tipo": "skin",
+    "nombre": "Grace Ashcroft",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_gongfiddle/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3400,
+    "normal": 8200,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 12,
+    "tipo": "lote",
+    "nombre": "Lote Usada Pekora y Shirakami Fubuki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/47bfe79f53ed3627/renderimage_0.png",
+    "trae": [
+      "Usada Pekora",
+      "Shirakami Fubuki"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 12,
+    "tipo": "skin",
+    "nombre": "Shirakami Fubuki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_swansmog/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-14T23:59:59.999000+00:00",
+    "entra": "2026-12-08T00:00:00+00:00",
+    "seccion": 52,
+    "tipo": "skin",
+    "nombre": "Hana",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_452_athena_commando_f_barium/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 4000,
+    "normal": 7200,
+    "sale": "2026-12-13T23:59:59.999000+00:00",
+    "entra": "2026-12-09T00:00:00+00:00",
+    "seccion": 30,
+    "tipo": "lote",
+    "nombre": "Lote Hielo y fuego",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/52351eb843824b84/renderimage_0.png",
+    "trae": [
+      "Daenerys Targaryen",
+      "Jon Snow",
+      "Rey de la noche"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-13T23:59:59.999000+00:00",
+    "entra": "2026-12-09T00:00:00+00:00",
+    "seccion": 30,
+    "tipo": "skin",
+    "nombre": "Daenerys Targaryen",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_outlinelove/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 57,
+    "tipo": "skin",
+    "nombre": "Casey Jones",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_sandalsite/featured.png",
+    "con_lote": 1800
+  }
+]
