@@ -51,6 +51,11 @@ jobs:
       - name: Generar publicaciones
         if: env.YA_PUBLICADO != 'si'
         run: python generar.py
+      - name: Imágenes en formato TikTok (9:16)
+        # Solo informativo para TikTok; si falla, Instagram y Facebook no se afectan
+        continue-on-error: true
+        if: env.YA_PUBLICADO != 'si'
+        run: python formato_tiktok.py "publicaciones/$(date -u +%F)"
       - name: Crear video para TikTok
         # Si falla, TikTok no sale hoy y se reintenta en la siguiente corrida; Instagram y Facebook no se afectan
         continue-on-error: true
