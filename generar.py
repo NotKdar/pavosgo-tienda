@@ -587,7 +587,7 @@ def unir(nombres):
 
 # Frases aprobadas por el dueño (13 dic). Se rotan según el día.
 APERTURA_HOY = "Esto es lo que trae la tienda de hoy:"
-APERTURA_NUEVAS = "Nuevas en la tienda de Fortnite: {nuevas}."
+APERTURA_NUEVAS = "Nuevas en la tienda de Fortnite:"
 CIERRES = [
     "Si te gusta alguna, escribinos y te ayudamos.",
     "Escribinos y te decimos cómo llevártela.",
@@ -595,22 +595,14 @@ CIERRES = [
 ]
 
 
-def alt_texto(descripcion, nombres):
-    """Texto alternativo para accesibilidad: qué se ve en la imagen."""
-    texto = f"{descripcion}: {', '.join(nombres)}." if nombres else f"{descripcion}."
-    return texto[:900]
-
-
 def texto_publicacion(dia, titulo="🛒 Skins de la tienda", destacados=None):
-    """Texto de la publicación. Si hay novedades, la apertura las nombra."""
+    """Texto de la publicación. Con novedades, la apertura alterna y la línea 🆕 nombra lo nuevo."""
     indice = dia.toordinal()
     nuevas = destacados or []
-    # Con novedades se alterna entre las dos aperturas; sin novedades, la general
-    apertura = APERTURA_NUEVAS.format(nuevas=unir(nuevas)) if nuevas and indice % 2 == 1 else APERTURA_HOY
+    apertura = APERTURA_NUEVAS if nuevas and indice % 2 == 1 else APERTURA_HOY
     cierre = CIERRES[indice % len(CIERRES)]
-    # Si la apertura ya nombra lo nuevo, no se repite con la línea 🆕
-    aviso = "" if apertura != APERTURA_HOY and nuevas else (
-        f"🆕 {unir(nuevas)} llega{'n' if len(nuevas) > 1 else ''} hoy a la tienda de Fortnite\n\n" if nuevas else "")
+    aviso = (f"🆕 {unir(nuevas)} llega{'n' if len(nuevas) > 1 else ''} hoy a la tienda de Fortnite\n\n"
+             if nuevas else "")
     return (
         f"{titulo} · {dia.day} de {MESES[dia.month - 1]}\n\n"
         f"{apertura}\n\n"
@@ -670,9 +662,6 @@ def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
         agregar_cierre(carpeta)
     nuevos = [a["nombre"] for a in listos if a["entra"].date() == publicacion]
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo, nuevos), encoding="utf-8")
-    (carpeta / "alt.txt").write_text(
-        alt_texto(f"Imágenes de {titulo.split(' ', 1)[-1].lower()} de la tienda de Fortnite de hoy",
-                  [a["nombre"] for a in listos]), encoding="utf-8")
 
 
 def main():
@@ -706,9 +695,6 @@ def main():
     agregar_cierre(carpeta)
     nuevas = [c["nombre"] for c in disponibles if c["entra"].date() == publicacion]
     (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, destacados=nuevas), encoding="utf-8")
-    (carpeta / "alt.txt").write_text(
-        alt_texto("Skins de la tienda de Fortnite de hoy", [c["nombre"] for c in disponibles]),
-        encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
     (carpeta / "datos.json").write_text(
