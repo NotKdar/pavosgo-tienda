@@ -346,7 +346,6 @@ def cerrar(img):
 
 def pagina(dia, puestas, fotos, numero, total):
     img = encabezado("SKINS", dia)
-    d = ImageDraw.Draw(img)
 
     ancho_col = (ANCHO - 2 * MARGEN - (COLUMNAS - 1) * SEP) // COLUMNAS
     alto = (ABAJO - ARRIBA - (FILAS - 1) * SEP) // FILAS

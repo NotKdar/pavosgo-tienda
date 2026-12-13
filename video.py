@@ -43,7 +43,6 @@ def imagenes(dia):
 def audio_lofi(segundos, ruta):
     """Acordes suaves, bajo, bombo leve y un poco de textura de vinilo."""
     n = int(SR * segundos)
-    t_total = np.arange(n) / SR
     out = np.zeros(n)
     compas = 4 * 60 / BPM
     rng = np.random.default_rng(7)
