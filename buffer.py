@@ -70,7 +70,7 @@ def crear(entrada):
     return None, respuesta.get("message") or r.get("errors")
 
 
-def publicar():
+def publicar(solo_video=False, sin_video=False):
     base = os.environ["BASE_URL"].rstrip("/")
     dia = RAIZ / "publicaciones" / dt.datetime.now(dt.timezone.utc).date().isoformat()
     if not any(dia.glob("*.jpg")):
@@ -80,6 +80,11 @@ def publicar():
         print(f"::warning::No se encontró el canal de {falta} en Buffer.")
 
     fallos = []
+    if solo_video:
+        publicar_video(dia, base, mios, fallos)
+        if fallos:
+            sys.exit("Buffer no aceptó: " + " | ".join(fallos))
+        return
     anterior = None  # cuándo salió la publicación anterior en esta corrida
     for nombre, subcarpeta in PUBLICACIONES:
         carpeta = dia / subcarpeta
@@ -124,7 +129,8 @@ def publicar():
                 hechas[red] = numero
                 registro.write_text(json.dumps(hechas, indent=2))
                 print("Enviada", nombre, "a", red, "con", len(imagenes), "imágenes.")
-    publicar_video(dia, base, mios, fallos)
+    if not sin_video:
+        publicar_video(dia, base, mios, fallos)
     if fallos:
         sys.exit("Buffer no aceptó: " + " | ".join(fallos))
 
@@ -182,7 +188,7 @@ def main():
         for c in canales():
             print("Canal:", c["service"], "|", c["name"], "| desconectado:", c["isDisconnected"])
         return
-    publicar()
+    publicar(solo_video="--solo-video" in sys.argv, sin_video="--sin-video" in sys.argv)
 
 
 if __name__ == "__main__":

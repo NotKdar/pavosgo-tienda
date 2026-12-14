@@ -82,19 +82,31 @@ jobs:
           git diff --cached --quiet || git commit -m "Tienda $(date -u +%F)"
           git pull --rebase
           git push
-      - name: Esperar hasta las 6:30 p. m. de Managua
-        # También cuando lo dispara el reloj externo; después de las 6:30 no espera
+      - name: Esperar hasta las 6:15 p. m. de Managua
+        # También cuando lo dispara el reloj externo; después de las 6:15 no espera
         if: (github.event_name == 'schedule' || inputs.publicar) && env.YA_PUBLICADO != 'si'
         run: |
-          faltan=$(( $(date -u -d "today 00:30" +%s) - $(date -u +%s) ))
+          faltan=$(( $(date -u -d "today 00:15" +%s) - $(date -u +%s) ))
           if [ "$faltan" -gt 0 ]; then sleep "$faltan"; fi
-      - name: Publicar en Instagram, Facebook y TikTok
+      - name: Publicar video en TikTok (6:15 p. m.)
         if: ${{ !cancelled() && env.YA_PUBLICADO != 'si' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar) }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           export BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
-          python buffer.py
+          python buffer.py --solo-video
+      - name: Esperar hasta las 6:30 p. m. de Managua
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.publicar) && env.YA_PUBLICADO != 'si' }}
+        run: |
+          faltan=$(( $(date -u -d "today 00:30" +%s) - $(date -u +%s) ))
+          if [ "$faltan" -gt 0 ]; then sleep "$faltan"; fi
+      - name: Publicar en Instagram y Facebook (6:30 p. m.)
+        if: ${{ !cancelled() && env.YA_PUBLICADO != 'si' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar) }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          export BASE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)"
+          python buffer.py --sin-video
       - name: Registrar lo publicado
         if: always() && github.ref == 'refs/heads/main'
         run: |

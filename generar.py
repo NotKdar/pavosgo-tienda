@@ -1,5 +1,6 @@
 """Genera las 3 publicaciones diarias de Pavos Go Nicaragua: skins, autos y gestos (1080x1350)."""
 import datetime as dt
+import functools
 import io
 import html
 import json
@@ -74,6 +75,7 @@ def clave(texto):
     return re.sub(r"[^a-z0-9]", "", "".join(c for c in texto if not unicodedata.combining(c)).lower())
 
 
+@functools.lru_cache(maxsize=1)
 def popularidad():
     """Qué tan deseado es cada ítem según Fortnite.GG: {nombre: puntaje}. Vacío si falla.
 
@@ -575,13 +577,12 @@ def pagina_gestos(dia, gestos, fotos):
     return cerrar(img)
 
 
-def unir(nombres):
-    """'A', 'A y B' o 'A, B y N más' (sin alargar el texto con muchos nombres)."""
-    if len(nombres) == 1:
-        return nombres[0]
-    if len(nombres) > 3:
-        return f"{nombres[0]}, {nombres[1]} y {len(nombres) - 2} más"
-    return f"{', '.join(nombres[:-1])} y {nombres[-1]}"
+def mas_deseada(nombres):
+    """De los ítems nuevos, el más deseado según Fortnite.GG; si no hay datos, el primero."""
+    if not nombres:
+        return None
+    puntos = popularidad()
+    return max(nombres, key=lambda n: puntos.get(clave(n), -1))  # empate: queda el primero
 
 
 # Frases aprobadas por el dueño (13 dic). Se rotan según el día.
@@ -594,14 +595,12 @@ CIERRES = [
 ]
 
 
-def texto_publicacion(dia, titulo="🛒 Skins de la tienda", destacados=None):
-    """Texto de la publicación. Con novedades, la apertura alterna y la línea 🆕 nombra lo nuevo."""
+def texto_publicacion(dia, titulo="🛒 Skins de la tienda", destacada=None):
+    """Texto de la publicación. Con una novedad, la apertura alterna y la línea 🆕 nombra solo a `destacada`."""
     indice = dia.toordinal()
-    nuevas = destacados or []
-    apertura = APERTURA_NUEVAS if nuevas and indice % 2 == 1 else APERTURA_HOY
+    apertura = APERTURA_NUEVAS if destacada and indice % 2 == 1 else APERTURA_HOY
     cierre = CIERRES[indice % len(CIERRES)]
-    aviso = (f"🆕 {unir(nuevas)} llega{'n' if len(nuevas) > 1 else ''} hoy a la tienda de Fortnite\n\n"
-             if nuevas else "")
+    aviso = f"🆕 {destacada} llega hoy a la tienda de Fortnite\n\n" if destacada else ""
     return (
         f"{titulo} · {dia.day} de {MESES[dia.month - 1]}\n\n"
         f"{apertura}\n\n"
@@ -647,7 +646,7 @@ def llega_hoy(oferta, dia):
     return oferta["entra"].astimezone(ZONA).date() == dia
 
 
-def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
+def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos, destacar=True):
     """Publicación de autos o gestos. Si no hay nada ese día, no deja imágenes."""
     preparar(carpeta)
     listos = []
@@ -665,8 +664,9 @@ def extra(carpeta, lista, por_pagina, dibujar, publicacion, titulo, fotos):
         json.dumps([a["nombre"] for a in listos], ensure_ascii=False), encoding="utf-8")
     if listos:
         agregar_cierre(carpeta)
-    nuevos = [a["nombre"] for a in listos if llega_hoy(a, publicacion)]
-    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, titulo, nuevos), encoding="utf-8")
+    nuevos = [a["nombre"] for a in listos if llega_hoy(a, publicacion)] if destacar else []
+    (carpeta / "texto.txt").write_text(
+        texto_publicacion(publicacion, titulo, mas_deseada(nuevos)), encoding="utf-8")
 
 
 def main():
@@ -698,8 +698,9 @@ def main():
         pagina(publicacion, puestas, fotos, n, total).save(carpeta / f"{n + 1}.jpg", quality=92)
         print("Creada", (carpeta / f"{n + 1}.jpg").relative_to(RAIZ))
     agregar_cierre(carpeta)
-    nuevas = [c["nombre"] for c in disponibles if llega_hoy(c, publicacion)]
-    (carpeta / "texto.txt").write_text(texto_publicacion(publicacion, destacados=nuevas), encoding="utf-8")
+    nuevas = [c["nombre"] for c in disponibles if c["tipo"] == "skin" and llega_hoy(c, publicacion)]
+    (carpeta / "texto.txt").write_text(
+        texto_publicacion(publicacion, destacada=mas_deseada(nuevas)), encoding="utf-8")
     resumen = [{**c, "sale": c["sale"].isoformat(), "entra": c["entra"].isoformat()}
                for c in disponibles]
     (carpeta / "datos.json").write_text(
@@ -718,7 +719,8 @@ def main():
             ("autos", lambda d: elegir_autos(d, ayer=ayer_autos), 3, pagina_autos, "🏎️ Autos de la tienda"),
             ("gestos", gestos_de_hoy, 9, pagina_gestos, "🕺 Gestos y bailes")):
         try:
-            extra(carpeta / nombre, elegir(datos), por_pagina, dibujar, publicacion, titulo, fotos)
+            extra(carpeta / nombre, elegir(datos), por_pagina, dibujar, publicacion, titulo, fotos,
+                  destacar=nombre != "autos")
         except Exception as error:
             print(f"::warning::No se pudo armar {nombre}: {error}")
             preparar(carpeta / nombre)
