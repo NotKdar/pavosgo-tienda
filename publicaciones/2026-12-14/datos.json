@@ -1,0 +1,488 @@
+[
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 6100,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "lote",
+    "nombre": "Lote Bart y Lisa Simpson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/834baa372b04bc47/renderimage_0.png",
+    "trae": [
+      "Bart Simpson",
+      "Lisa Simpson"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Bart Simpson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_queentruth_rind/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Homero en calzoncillos",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_spongehollow/featured.png",
+    "con_lote": 2400
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Lisa Simpson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_frostgalore/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2700,
+    "normal": 5300,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 6,
+    "tipo": "lote",
+    "nombre": "Lote Typical Gamer",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/cd523065c3c5e056/renderimage_0.png",
+    "trae": [
+      "Typical Gamer",
+      "Rubí Redway"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 6,
+    "tipo": "skin",
+    "nombre": "Rubí Redway",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_quarterclaspjoin/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 6,
+    "tipo": "skin",
+    "nombre": "Typical Gamer",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_quarterclaspzoom/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Loserfruit",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_764_athena_commando_f_loofah/featured.png",
+    "con_lote": 1800
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Bujía FFC",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_redoasispomegranate/featured.png",
+    "con_lote": 2300
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 39,
+    "tipo": "skin",
+    "nombre": "Cleveland Brown",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_liverromaine/featured.png",
+    "con_lote": 2000
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/bf7f46a71c6329ab/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas",
+      "As de la montaña"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal (ALEMANIA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/20841616b44c221a/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas (ALEMANIA)",
+      "As de la montaña (ALEMANIA)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal (CANADÁ)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/8111f186ebf4c242/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas (CANADÁ)",
+      "As de la montaña (CANADÁ)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal (CHINA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/62b50ab457134eba/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas (CHINA)",
+      "As de la montaña (CHINA)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal (COREA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/988dfd59579ba7c6/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas (COREA)",
+      "As de la montaña (COREA)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal (EE. UU.)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/2be98161f7fab392/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas (EE. UU.)",
+      "As de la montaña (EE. UU.)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "lote",
+    "nombre": "Lote Esquí invernal (FRANCIA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/b2214ca233386c92/renderimage_0.png",
+    "trae": [
+      "Maestra de las colinas (FRANCIA)",
+      "As de la montaña (FRANCIA)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_053_athena_commando_m_skidude/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña (ALEMANIA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_058_athena_commando_m_skidude_ger/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña (CANADÁ)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_055_athena_commando_m_skidude_can/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña (CHINA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_059_athena_commando_m_skidude_chn/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña (COREA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_060_athena_commando_m_skidude_kor/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña (EE. UU.)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_054_athena_commando_m_skidude_usa/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "As de la montaña (FRANCIA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_057_athena_commando_m_skidude_fra/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_061_athena_commando_f_skigirl/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas (ALEMANIA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_066_athena_commando_f_skigirl_ger/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas (CANADÁ)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_063_athena_commando_f_skigirl_can/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas (CHINA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_067_athena_commando_f_skigirl_chn/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas (COREA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_068_athena_commando_f_skigirl_kor/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas (EE. UU.)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_062_athena_commando_f_skigirl_usa/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 48,
+    "tipo": "skin",
+    "nombre": "Maestra de las colinas (FRANCIA)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_065_athena_commando_f_skigirl_fra/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 17,
+    "tipo": "skin",
+    "nombre": "Blair",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_sugarbubble/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 17,
+    "tipo": "skin",
+    "nombre": "Defensor escarlata",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_087_athena_commando_f_redsilk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-15T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 17,
+    "tipo": "skin",
+    "nombre": "Silencio dinámica",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_noiseless/featured.png",
+    "con_lote": 1400
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 17,
+    "tipo": "skin",
+    "nombre": "Tek",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_687_athena_commando_m_agentace/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 17,
+    "tipo": "skin",
+    "nombre": "¡Yija!",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_266_athena_commando_f_llamarider/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 26,
+    "tipo": "skin",
+    "nombre": "Theodore Peterson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_larkearwig/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3200,
+    "normal": 6200,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-11T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "lote",
+    "nombre": "Lote Post Malone",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/26a1c5e283a874d2/renderimage_0.png",
+    "trae": [
+      "Post Malone",
+      "Young Stoney"
+    ]
+  }
+]
