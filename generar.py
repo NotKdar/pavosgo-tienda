@@ -12,6 +12,7 @@ import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import requests
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -112,6 +113,58 @@ def deseo(c, puntos):
     return max(vistos) if vistos else None
 
 
+def _firma(foto):
+    """Miniatura 48x48 del recorte del personaje, para comparar dos imágenes."""
+    foto = foto.convert("RGBA")
+    caja = foto.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
+    if caja:
+        foto = foto.crop(caja)
+    foto = foto.resize((48, 48))
+    fondo = Image.new("RGBA", foto.size, (128, 128, 128, 255))
+    fondo.alpha_composite(foto)
+    return np.asarray(fondo.convert("RGB"), dtype=float)
+
+
+@functools.lru_cache(maxsize=None)
+def _firma_url(url):
+    return _firma(descargar_foto(url))
+
+
+def parecidas(url_a, url_b):
+    """True si dos imágenes son la misma (diferencia media bajo 8 de 255)."""
+    return float(np.abs(_firma_url(url_a) - _firma_url(url_b)).mean()) < 8
+
+
+def es_lego(item):
+    """La foto 'featured' de algunas skins es su versión LEGO: es idéntica a la imagen LEGO del ítem."""
+    imagenes = item.get("images") or {}
+    destacada, lego = imagenes.get("featured"), imagenes.get("lego") or {}
+    if not destacada or not lego:
+        return False
+    try:
+        return any(parecidas(destacada, u) for u in lego.values() if u)
+    except Exception as error:
+        print(f"::warning::No se pudo revisar si {item['name']} es LEGO ({error}); se usa la foto normal.")
+        return False
+
+
+def foto_real(item, oferta, todas):
+    """Foto de la skin que no sea LEGO: la render de su oferta o, si no, la de otra oferta que la trae."""
+    destacada = (item.get("images") or {}).get("featured")
+    ofertas = [oferta] + sorted((o for o in todas if o is not oferta and item["name"] in
+                                 [i["name"] for i in o.get("brItems") or []]),
+                                key=lambda o: len(o.get("brItems") or []))
+    for o in ofertas:
+        for r in ((o.get("newDisplayAsset") or {}).get("renderImages") or []):
+            url = r.get("image")
+            try:
+                if url and not (destacada and parecidas(url, destacada)):
+                    return url
+            except Exception:
+                continue
+    return None
+
+
 def elegir_casillas(datos):
     """Arma las casillas: skins sueltas y lotes que traen dos o más skins.
 
@@ -140,6 +193,10 @@ def elegir_casillas(datos):
         item = items[0]
         imagenes = item.get("images") or {}
         imagen = imagenes.get("featured") or render(oferta) or imagenes.get("icon")
+        if es_lego(item):
+            imagen = foto_real(item, oferta, datos["entries"])
+            print(f"Foto LEGO de {item['name']}: " + ("reemplazada por la render real." if imagen
+                  else "no hay otra foto; la skin no se usa hoy."))
         if imagen:
             skins.setdefault(item["name"], []).append(
                 {**base, "tipo": "skin", "nombre": item["name"], "imagen": imagen})
