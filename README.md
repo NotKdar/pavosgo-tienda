@@ -34,9 +34,10 @@ Todo corre solo en GitHub Actions y Buffer. No depende de ninguna conversación 
 - **Si Facebook falla:** la siguiente corrida regenera las imágenes y solo envía a Facebook.
 - **Textos:**
   - Apertura rotativa: "Esto es lo que trae la tienda de hoy:" o, con novedades, "Nuevas en la tienda de Fortnite:".
-  - Con novedades: "🆕 PO llega hoy a la tienda de Fortnite" (con más de tres: "A, B y N más llegan hoy").
+  - Con novedades: solo se nombra la skin suelta nueva más deseada (Fortnite.GG), p. ej. "🆕 Theodore Peterson llega hoy a la tienda de Fortnite". Igual con gestos. Los lotes y los autos no se mencionan.
   - Cierre rotativo entre tres frases.
-- **TikTok:** un video por día entre semana. Sábado y domingo no sale; se publica a mano.
+- **TikTok:** entre semana, el video a las 6:15 p. m. y los 3 posts de imágenes 9:16 (skins, autos y gestos) a las 6:30 p. m. Sábado y domingo no sale nada; se publica a mano.
+- **Fotos LEGO:** ninguna skin usa su versión LEGO. Si la foto `featured` es idéntica a la imagen LEGO del ítem, se usa la render real de la oferta; si no hay otra, la skin no se usa ese día.
 - **Formatos:** Instagram y Facebook 1080x1350 (4:5). TikTok 1080x1920 (9:16).
 
 ## Runbook (si algo falla)
