@@ -3,8 +3,9 @@
 Orden: skins, 5 minutos después autos y 5 minutos después gestos.
 
 Con --verificar solo lee los canales: no crea ninguna publicación.
-TikTok: entre semana sale un solo video del día (video.py). Sábado y domingo no sale
-TikTok (eso se hace a mano).
+TikTok: entre semana salen el video del día (video.py, 6:15) y los tres posts de imágenes
+9:16 (skins, autos y gestos). Sábado y domingo no sale nada en TikTok (se hace a mano).
+En el registro, "tiktok" es el post de imágenes y "tiktok_video" es el video.
 """
 import datetime as dt
 import json
@@ -88,26 +89,31 @@ def publicar(solo_video=False, sin_video=False):
     anterior = None  # cuándo salió la publicación anterior en esta corrida
     for nombre, subcarpeta in PUBLICACIONES:
         carpeta = dia / subcarpeta
-        imagenes = sorted(carpeta.glob("*.jpg"))
+        imagenes = sorted(carpeta.glob("*.jpg"), key=lambda i: int(i.stem))
         if not imagenes:
             print("Hoy no hay imágenes de", nombre)
             continue
+        verticales = sorted((carpeta / "tiktok").glob("*.jpg"), key=lambda i: int(i.stem))
         registro = carpeta / "buffer.json"
         hechas = json.loads(registro.read_text()) if registro.exists() else {}
         if "tiktok" not in hechas and fin_de_semana():
             # Queda registrado para que el día cuente como completo sin TikTok
             hechas["tiktok"] = "omitido"
             registro.write_text(json.dumps(hechas, indent=2))
-        pendientes = [c for c in mios if c["service"] not in hechas and c["service"] != "tiktok"]
+        pendientes = [c for c in mios if c["service"] not in hechas]
         if not pendientes:
             continue
         if anterior is not None:
             time.sleep(max(0, anterior + SEPARACION - time.monotonic()))
         anterior = time.monotonic()
         texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
-        urls = [f"{base}/{i.relative_to(RAIZ).as_posix()}" for i in imagenes]
         for canal in pendientes:
             red = canal["service"]
+            fotos = verticales if red == "tiktok" else imagenes
+            if len(fotos) != len(imagenes):
+                fallos.append(f"{nombre} en {red}: faltan imágenes ({len(fotos)} de {len(imagenes)})")
+                continue
+            urls = [f"{base}/{i.relative_to(RAIZ).as_posix()}" for i in fotos]
             extra = {"instagram": {"type": "post", "shouldShareToFeed": True},
                      "facebook": {"type": "post"},
                      "tiktok": {"title": texto.splitlines()[0]}}[red]
@@ -128,7 +134,7 @@ def publicar(solo_video=False, sin_video=False):
             else:
                 hechas[red] = numero
                 registro.write_text(json.dumps(hechas, indent=2))
-                print("Enviada", nombre, "a", red, "con", len(imagenes), "imágenes.")
+                print("Enviada", nombre, "a", red, "con", len(fotos), "imágenes.")
     if not sin_video:
         publicar_video(dia, base, mios, fallos)
     if fallos:
@@ -136,20 +142,14 @@ def publicar(solo_video=False, sin_video=False):
 
 
 def publicar_video(dia, base, mios, fallos):
-    """TikTok: un solo video del día, entre semana. Queda anotado en los tres registros."""
-    registros = [dia / "buffer.json", dia / "autos" / "buffer.json", dia / "gestos" / "buffer.json"]
-    registros = [r for r in registros if r.parent.exists()]
-    estados = {r: (json.loads(r.read_text()) if r.exists() else {}) for r in registros}
-
-    def anotar(valor):
-        for r, e in estados.items():
-            e["tiktok"] = valor
-            r.write_text(json.dumps(e, indent=2))
-
-    if all("tiktok" in e for e in estados.values()):
+    """TikTok: el video del día, entre semana. Queda anotado como "tiktok_video" en el registro de skins."""
+    registro = dia / "buffer.json"
+    estado = json.loads(registro.read_text()) if registro.exists() else {}
+    if "tiktok_video" in estado:
         return
     if fin_de_semana():
-        anotar("omitido")
+        estado["tiktok_video"] = "omitido"
+        registro.write_text(json.dumps(estado, indent=2))
         return
     canal = [c for c in mios if c["service"] == "tiktok"]
     video = dia / "video.mp4"
@@ -157,7 +157,7 @@ def publicar_video(dia, base, mios, fallos):
         print("::warning::No se encontró el canal de TikTok en Buffer.")
         return
     if not video.exists():
-        print("::warning::No hay video.mp4 de hoy; TikTok no se publica esta corrida.")
+        print("::warning::No hay video.mp4 de hoy; el video de TikTok no se publica esta corrida.")
         return
     texto = (dia / "texto.txt").read_text(encoding="utf-8")
     url = f"{base}/{video.relative_to(RAIZ).as_posix()}"
@@ -176,7 +176,8 @@ def publicar_video(dia, base, mios, fallos):
     if error:
         fallos.append(f"video en tiktok: {error}")
     else:
-        anotar(numero)
+        estado["tiktok_video"] = numero
+        registro.write_text(json.dumps(estado, indent=2))
         print("Enviado video a tiktok.")
 
 
