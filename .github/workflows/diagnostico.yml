@@ -11,16 +11,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Bajar imágenes de Loki para compararlas
+      - run: pip install pillow requests
+      - name: Medir las imágenes featured de las skins de hoy
         run: |
-          mkdir -p diagnostico
-          B=https://fortnite-api.com/images/cosmetics/br
-          curl -s "$B/character_carrotcake/featured.png" -o diagnostico/loki_featured.png
-          curl -s "$B/character_carrotcake/icon.png" -o diagnostico/loki_icon.png
-          curl -s "$B/newdisplayassets/f357997933c4cd80/renderimage_1.png" -o diagnostico/loki_render1.png
-          curl -s "$B/newdisplayassets/f357997933c4cd80/renderimage_0.png" -o diagnostico/loki_render0.png
-          curl -s "$B/newdisplayassets/db73244a65736968/renderimage_0.png" -o diagnostico/loki_lote_render0.png
-          curl -s "https://fortnite-api.com/images/cosmetics/lego/character_carrotcake/small.png" -o diagnostico/loki_lego_small.png
-          ls -la diagnostico
+          python3 - <<'PY'
+          import io, json, requests
+          from PIL import Image, ImageDraw
+          d = requests.get("https://fortnite-api.com/v2/shop?language=es-419", timeout=60).json()["data"]
+          vistos = {}
+          for o in d["entries"]:
+              for i in o.get("brItems") or []:
+                  if (i.get("type") or {}).get("value") == "outfit":
+                      vistos.setdefault(i["name"], i)
+          filas = []
+          for n, i in vistos.items():
+              u = (i.get("images") or {}).get("featured")
+              if not u: continue
+              im = Image.open(io.BytesIO(requests.get(u, timeout=60).content)).convert("RGBA")
+              caja = im.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox()
+              c = im.crop(caja)
+              filas.append((c.width / c.height, n, "lego" in (i.get("images") or {}), c))
+          filas.sort(key=lambda f: -f[0])
+          print(len(filas), "skins")
+          for r, n, l, _ in filas[:25]:
+              print(f"{r:.2f}  lego_key={l}  {n}")
+          import os; os.makedirs("diagnostico", exist_ok=True)
+          top = filas[:12]
+          hoja = Image.new("RGB", (6 * 240, 2 * 300), (90, 60, 120))
+          dr = ImageDraw.Draw(hoja)
+          for k, (r, n, l, c) in enumerate(top):
+              c.thumbnail((230, 270)); x, y = (k % 6) * 240, (k // 6) * 300
+              hoja.paste(c, (x, y), c); dr.text((x + 4, y + 280), f"{r:.2f} {n[:28]}", fill=(255, 255, 255))
+          hoja.save("diagnostico/anchas.jpg", quality=85)
+          PY
           git config user.name tienda-bot; git config user.email tienda-bot@users.noreply.github.com
           git add diagnostico && git commit -qm "diagnóstico temporal" && git pull -q --rebase && git push -q
