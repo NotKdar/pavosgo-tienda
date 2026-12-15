@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: pip install pillow requests
+      - run: pip install pillow requests numpy
       - name: Comparar featured con la imagen LEGO de cada skin
         run: |
           python3 - <<'PY'
