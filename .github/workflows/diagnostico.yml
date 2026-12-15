@@ -1,0 +1,32 @@
+name: Diagnóstico de tienda (solo lectura)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirar cómo vienen las ofertas LEGO
+        run: |
+          curl -s "https://fortnite-api.com/v2/shop?language=es-419" -o shop.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("shop.json"))["data"]
+          print("fecha", d["date"], "ofertas", len(d["entries"]))
+          for o in d["entries"]:
+              items = o.get("brItems") or []
+              tags = [r.get("productTag") for r in ((o.get("newDisplayAsset") or {}).get("renderImages") or [])]
+              lego = any("lego" in (i.get("images") or {}) for i in items)
+              juno = any("Juno" in str(t) for t in tags)
+              nombres = [i["name"] for i in items]
+              if lego or juno or o.get("legoKits") or any("loki" in n.lower() for n in nombres):
+                  print(json.dumps({
+                      "nombres": nombres, "precio": o["finalPrice"], "tipos": [(i.get("type") or {}).get("value") for i in items],
+                      "images_lego": lego, "juno": juno, "tags_render": tags,
+                      "legoKits": bool(o.get("legoKits")), "offerTag": o.get("offerTag"),
+                      "bundle": (o.get("bundle") or {}).get("name"),
+                      "featured": [(i.get("images") or {}).get("featured") for i in items][:3],
+                      "render0": (((o.get("newDisplayAsset") or {}).get("renderImages")) or [{}])[0].get("image"),
+                      "layout": (o.get("layout") or {}).get("name")}, ensure_ascii=False))
+          PY
