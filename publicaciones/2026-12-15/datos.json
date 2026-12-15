@@ -35,7 +35,7 @@
     "seccion": 43,
     "tipo": "skin",
     "nombre": "Loki, el dios de las historias",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_carrotcake/featured.png",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/f357997933c4cd80/renderimage_0.png",
     "con_lote": 2000
   },
   {
@@ -184,18 +184,6 @@
   },
   {
     "estreno": false,
-    "precio": 1500,
-    "normal": 1500,
-    "sale": "2026-12-19T23:59:59.999000+00:00",
-    "entra": "2026-12-13T00:00:00+00:00",
-    "seccion": 22,
-    "tipo": "skin",
-    "nombre": "Theodore Peterson",
-    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_larkearwig/featured.png",
-    "con_lote": null
-  },
-  {
-    "estreno": false,
     "precio": 4000,
     "normal": 7700,
     "sale": "2026-12-26T23:59:59.999000+00:00",
@@ -340,5 +328,17 @@
     "nombre": "Shirakami Fubuki",
     "imagen": "https://fortnite-api.com/images/cosmetics/br/character_swansmog/featured.png",
     "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 51,
+    "tipo": "skin",
+    "nombre": "Casey Jones",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_sandalsite/featured.png",
+    "con_lote": 1800
   }
 ]
