@@ -1,0 +1,334 @@
+[
+  {
+    "estreno": true,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-22T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "La chica",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_whimsydelve/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 6400,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 18,
+    "tipo": "lote",
+    "nombre": "Lote Amenaza triple",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/2696b63b0f609db8/renderimage_0.png",
+    "trae": [
+      "Sommerset amenaza triple",
+      "Reddysh amenaza triple",
+      "Moxie amenaza triple"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 18,
+    "tipo": "skin",
+    "nombre": "Moxie amenaza triple",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_emberyearn/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 18,
+    "tipo": "skin",
+    "nombre": "Reddysh amenaza triple",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_eagerunify/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 18,
+    "tipo": "skin",
+    "nombre": "Sommerset amenaza triple",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_alderoptic/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 5000,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "lote",
+    "nombre": "Lote David Beckham",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/bb3ad19c6cfae191/renderimage_0.png",
+    "trae": [
+      "David Beckham",
+      "David Beckham, propietario del club"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "skin",
+    "nombre": "David Beckham",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_ciderpetalclover/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "skin",
+    "nombre": "David Beckham, propietario del club",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_ciderpetalflax/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 32,
+    "tipo": "skin",
+    "nombre": "Leelah",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_359_athena_commando_f_bunnypurple/featured.png",
+    "con_lote": 2600
+  },
+  {
+    "estreno": false,
+    "precio": 1000,
+    "normal": 1000,
+    "sale": "2026-12-22T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "skin",
+    "nombre": "Cate Michi campeona",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_mollyfncs/featured.png",
+    "con_lote": 1400
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 34,
+    "tipo": "skin",
+    "nombre": "Destello",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_298_athena_commando_f_icemaiden/featured.png",
+    "con_lote": 2400
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Disturbios",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_268_athena_commando_m_rockerpunk/featured.png",
+    "con_lote": 1500
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Ramirez retornada",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_402_athena_commando_f_rebirthfresh/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Recluta recostada",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_441_athena_commando_f_pennantseasone/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 4000,
+    "normal": 7700,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 15,
+    "tipo": "lote",
+    "nombre": "Lote Kung Fu Panda",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/39d2d5b55824baf5/renderimage_0.png",
+    "trae": [
+      "Po",
+      "Maestra tigresa",
+      "Tai Lung"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 15,
+    "tipo": "skin",
+    "nombre": "Po",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_geoidtusk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 15,
+    "tipo": "skin",
+    "nombre": "Tai Lung",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_matchhockey/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3400,
+    "normal": 8200,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 23,
+    "tipo": "lote",
+    "nombre": "Lote Usada Pekora y Shirakami Fubuki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/47bfe79f53ed3627/renderimage_0.png",
+    "trae": [
+      "Usada Pekora",
+      "Shirakami Fubuki"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 23,
+    "tipo": "skin",
+    "nombre": "Shirakami Fubuki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_swansmog/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-12T00:00:00+00:00",
+    "seccion": 21,
+    "tipo": "skin",
+    "nombre": "Casey Jones",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_sandalsite/featured.png",
+    "con_lote": 1800
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 6100,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 20,
+    "tipo": "lote",
+    "nombre": "Lote Bart y Lisa Simpson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/834baa372b04bc47/renderimage_0.png",
+    "trae": [
+      "Bart Simpson",
+      "Lisa Simpson"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-17T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 20,
+    "tipo": "skin",
+    "nombre": "Bart Simpson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_queentruth_rind/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-21T23:59:59.999000+00:00",
+    "entra": "2026-12-15T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Crystal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_493_athena_commando_f_jurassicarchaeology/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2700,
+    "normal": 5300,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "lote",
+    "nombre": "Lote Typical Gamer",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/cd523065c3c5e056/renderimage_0.png",
+    "trae": [
+      "Typical Gamer",
+      "Rubí Redway"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-16T23:59:59.999000+00:00",
+    "entra": "2026-12-14T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "skin",
+    "nombre": "Typical Gamer",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_quarterclaspzoom/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 23,
+    "tipo": "skin",
+    "nombre": "Usada Pekora",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_dryerpawn/featured.png",
+    "con_lote": null
+  }
+]
