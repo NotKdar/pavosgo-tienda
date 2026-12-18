@@ -1,0 +1,342 @@
+[
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "As de La Agencia",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_pennantseasglare/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "Chispazo",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_staticshades/featured.png",
+    "con_lote": 1800
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "Felina",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_coyotear/featured.png",
+    "con_lote": 1600
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "Francotiradora frenética",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_pennantseasshade_e/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Arbustín del Festival de invierno",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_weepingwoodsfestive/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Copito de avenieve",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_airkringle/featured.png",
+    "con_lote": 1500
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Árbol de Guffidad",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_cometholiday/featured.png",
+    "con_lote": 1600
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-21T23:59:59.999000+00:00",
+    "entra": "2026-12-17T00:00:00+00:00",
+    "seccion": 8,
+    "tipo": "skin",
+    "nombre": "MrBeast",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_lettuce/featured.png",
+    "con_lote": 1800
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-21T23:59:59.999000+00:00",
+    "entra": "2026-12-17T00:00:00+00:00",
+    "seccion": 8,
+    "tipo": "skin",
+    "nombre": "MrBeast6000",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_lettucecat/featured.png",
+    "con_lote": 2200
+  },
+  {
+    "estreno": false,
+    "precio": 4000,
+    "normal": 7700,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 26,
+    "tipo": "lote",
+    "nombre": "Kung Fu Panda Bundle",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/39d2d5b55824baf5/renderimage_0.png",
+    "trae": [
+      "Po",
+      "Maestra tigresa",
+      "Tai Lung"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 26,
+    "tipo": "skin",
+    "nombre": "Po",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_geoidtusk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 26,
+    "tipo": "skin",
+    "nombre": "Tai Lung",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_matchhockey/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3400,
+    "normal": 8200,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "lote",
+    "nombre": "Lote Usada Pekora y Shirakami Fubuki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/47bfe79f53ed3627/renderimage_0.png",
+    "trae": [
+      "Usada Pekora",
+      "Shirakami Fubuki"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "skin",
+    "nombre": "Shirakami Fubuki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_swansmog/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-21T23:59:59.999000+00:00",
+    "entra": "2026-12-15T00:00:00+00:00",
+    "seccion": 24,
+    "tipo": "skin",
+    "nombre": "Crystal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_493_athena_commando_f_jurassicarchaeology/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Leelah",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_359_athena_commando_f_bunnypurple/featured.png",
+    "con_lote": 2600
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-20T23:59:59.999000+00:00",
+    "entra": "2026-12-07T00:00:00+00:00",
+    "seccion": 35,
+    "tipo": "skin",
+    "nombre": "Usada Pekora",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_dryerpawn/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-21T23:59:59.999000+00:00",
+    "entra": "2026-12-15T00:00:00+00:00",
+    "seccion": 24,
+    "tipo": "skin",
+    "nombre": "Birdie",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_387_athena_commando_f_golf/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3200,
+    "normal": 6200,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-11T00:00:00+00:00",
+    "seccion": 39,
+    "tipo": "lote",
+    "nombre": "Lote Post Malone",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/26a1c5e283a874d2/renderimage_0.png",
+    "trae": [
+      "Post Malone",
+      "Young Stoney"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-11T00:00:00+00:00",
+    "seccion": 39,
+    "tipo": "skin",
+    "nombre": "Post Malone",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_hotranchpit/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 5000,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 15,
+    "tipo": "lote",
+    "nombre": "Lote David Beckham",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/bb3ad19c6cfae191/renderimage_0.png",
+    "trae": [
+      "David Beckham",
+      "David Beckham, propietario del club"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-16T00:00:00+00:00",
+    "seccion": 15,
+    "tipo": "skin",
+    "nombre": "David Beckham",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_ciderpetalclover/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-17T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Magnus",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_164_athena_commando_m_viking/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-18T23:59:59.999000+00:00",
+    "entra": "2026-12-17T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Fyra",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_324_athena_commando_f_barbarian/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-19T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 3,
+    "tipo": "skin",
+    "nombre": "Theodore Peterson",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_larkearwig/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-11T00:00:00+00:00",
+    "seccion": 39,
+    "tipo": "skin",
+    "nombre": "Young Stoney",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_hotranchtilt/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2800,
+    "normal": 5300,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-05T00:00:00+00:00",
+    "seccion": 14,
+    "tipo": "lote",
+    "nombre": "Lote The Boy y Drizzy",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/ff09e334656bbb29/renderimage_0.png",
+    "trae": [
+      "The Boy",
+      "Drizzy"
+    ]
+  }
+]
