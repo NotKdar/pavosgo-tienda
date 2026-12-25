@@ -1,0 +1,336 @@
+[
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 5500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "lote",
+    "nombre": "Lote Chico bestia musculoso y Raven calor invernal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/f532232bb7700a63/renderimage_0.png",
+    "trae": [
+      "Raven chic invernal",
+      "Chico Bestia musculoso"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2800,
+    "normal": 6600,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "lote",
+    "nombre": "Lote Jóvenes invernales",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/b72551488f1792a4/renderimage_0.png",
+    "trae": [
+      "Starfire cabaña invernal",
+      "Robin snowboarder",
+      "Cyborg glacial"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "skin",
+    "nombre": "Chico Bestia musculoso",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_aptlygoose/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "skin",
+    "nombre": "Cyborg glacial",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_bleachpolo/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "skin",
+    "nombre": "Raven chic invernal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_unmixedmocha/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "skin",
+    "nombre": "Robin snowboarder",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_trapsoven/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 10,
+    "tipo": "skin",
+    "nombre": "Starfire cabaña invernal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_blinksouter/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 3000,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 53,
+    "tipo": "lote",
+    "nombre": "Lote Mikasa y Levi",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/45a56da7c9aa8eda/renderimage_0.png",
+    "trae": [
+      "Mikasa Ackermann",
+      "Capitán Levi"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 53,
+    "tipo": "skin",
+    "nombre": "Capitán Levi",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_nighthawk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 53,
+    "tipo": "skin",
+    "nombre": "Mikasa Ackermann",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_splitdiamond/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-29T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 52,
+    "tipo": "skin",
+    "nombre": "Nikki",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_cargolying/featured.png",
+    "con_lote": 2000
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 4200,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "lote",
+    "nombre": "Lote Comando cómodo",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/93fe35d5eed00192/renderimage_0.png",
+    "trae": [
+      "Comandante cómoda",
+      "Patrullera pijama",
+      "Inhibidora invernal",
+      "Forro festivo"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "skin",
+    "nombre": "Comandante cómoda",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_652_athena_commando_f_holidaypj_d/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "skin",
+    "nombre": "Forro festivo",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_650_athena_commando_f_holidaypj_b/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "skin",
+    "nombre": "Inhibidora invernal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_651_athena_commando_f_holidaypj_c/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "skin",
+    "nombre": "Patrullera pijama",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_649_athena_commando_f_holidaypj/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-27T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "skin",
+    "nombre": "Saqueadora galleta de jengibre",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_970_athena_commando_f_renegaderaiderholiday/featured.png",
+    "con_lote": 1900
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-25T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 54,
+    "tipo": "skin",
+    "nombre": "Estrella oculta",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_203_athena_commando_m_cloakedstar/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-25T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 54,
+    "tipo": "skin",
+    "nombre": "Pijama pepperoni",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_482_athena_commando_f_pizzapit/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 54,
+    "tipo": "skin",
+    "nombre": "Wukong",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_071_athena_commando_m_wukong/featured.png",
+    "con_lote": 2500
+  },
+  {
+    "estreno": false,
+    "precio": 4000,
+    "normal": 7700,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 70,
+    "tipo": "lote",
+    "nombre": "Lote Kung Fu Panda",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/39d2d5b55824baf5/renderimage_0.png",
+    "trae": [
+      "Po",
+      "Maestra tigresa",
+      "Tai Lung"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 70,
+    "tipo": "skin",
+    "nombre": "Po",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_geoidtusk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 4600,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 46,
+    "tipo": "lote",
+    "nombre": "Lote Avengers: Doomsday",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/0c5df76384f88002/renderimage_0.png",
+    "trae": [
+      "Doctor Doom (Avengers: Doomsday)",
+      "Cíclope (Avengers: Doomsday)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 46,
+    "tipo": "skin",
+    "nombre": "Doctor Doom (Avengers: Doomsday)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_dashcrumpled/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-13T00:00:00+00:00",
+    "seccion": 70,
+    "tipo": "skin",
+    "nombre": "Tai Lung",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_matchhockey/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1000,
+    "normal": 1000,
+    "sale": "2026-12-26T23:59:59.999000+00:00",
+    "entra": "2026-12-20T00:00:00+00:00",
+    "seccion": 16,
+    "tipo": "skin",
+    "nombre": "Elfina",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_glidesprig/featured.png",
+    "con_lote": null
+  }
+]
