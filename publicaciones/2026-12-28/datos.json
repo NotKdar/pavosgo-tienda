@@ -1,0 +1,325 @@
+[
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 3200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "lote",
+    "nombre": "Lote Cammy y Guile",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/8d9084ff6c132fd5/renderimage_0.png",
+    "trae": [
+      "Cammy",
+      "Guile"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 3200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "lote",
+    "nombre": "Lote Ryu y Chun-Li",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/9d850ad03539d5d7/renderimage_0.png",
+    "trae": [
+      "Ryu",
+      "Chun-Li"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 3200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "lote",
+    "nombre": "Lote Sakura y Blanka",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/387252144b046c86/renderimage_0.png",
+    "trae": [
+      "Sakura",
+      "Blanka"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Blanka",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_384_athena_commando_m_rumble/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Cammy",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_162_athena_commando_f_quarrel_e5d63/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Chun-Li",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_024_athena_commando_f_skirmish_qw2bq/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Guile",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_161_athena_commando_m_quarrel_slxqg/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Ryu",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_023_athena_commando_m_skirmish_w1n7h/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Sakura",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_385_athena_commando_f_rumble/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 4500,
+    "normal": 10300,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "lote",
+    "nombre": "Lote El señor de los anillos",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/1494abbc10bb645c/renderimage_0.png",
+    "trae": [
+      "Gandalf el Gris",
+      "Sauron",
+      "Aragorn",
+      "Legolas"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Aragorn",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_ouchbonus/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1800,
+    "normal": 1800,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Gandalf el Gris",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_psychicaioli/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Legolas",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_zoneolive/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 33,
+    "tipo": "skin",
+    "nombre": "Sauron",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_razorcurate/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-29T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 6,
+    "tipo": "skin",
+    "nombre": "Celeste",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_117_athena_commando_f_rockstar/featured.png",
+    "con_lote": 1600
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-28T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 6,
+    "tipo": "skin",
+    "nombre": "Raptoriano el Intrépido",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_079_athena_commando_m_raptorknight/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-28T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 6,
+    "tipo": "skin",
+    "nombre": "Viajera corrupta",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_499_athena_commando_f_astronautevil/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Golpeadora gélida",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_974_athena_commando_f_streetfashionholiday/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 7,
+    "tipo": "skin",
+    "nombre": "Skye invernal",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_photographer_holiday/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-27T00:00:00+00:00",
+    "seccion": 26,
+    "tipo": "skin",
+    "nombre": "Camille",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_mouse/featured.png",
+    "con_lote": 2400
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 4600,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 21,
+    "tipo": "lote",
+    "nombre": "Lote Avengers: Doomsday",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/0c5df76384f88002/renderimage_0.png",
+    "trae": [
+      "Doctor Doom (Avengers: Doomsday)",
+      "Cíclope (Avengers: Doomsday)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 21,
+    "tipo": "skin",
+    "nombre": "Doctor Doom (Avengers: Doomsday)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_dashcrumpled/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 4900,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-26T00:00:00+00:00",
+    "seccion": 21,
+    "tipo": "lote",
+    "nombre": "Lote Un nuevo día",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/a42123c12d5c2e2d/renderimage_0.png",
+    "trae": [
+      "Spider-Man (Un nuevo día)",
+      "The Punisher"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-26T00:00:00+00:00",
+    "seccion": 21,
+    "tipo": "skin",
+    "nombre": "The Punisher",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_fluidwedge/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 3000,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-25T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "lote",
+    "nombre": "Lote Mikasa y Levi",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/45a56da7c9aa8eda/renderimage_0.png",
+    "trae": [
+      "Mikasa Ackermann",
+      "Capitán Levi"
+    ]
+  }
+]
