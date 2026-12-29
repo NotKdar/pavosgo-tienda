@@ -1,0 +1,341 @@
+[
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "lote",
+    "nombre": "Lote Equipo S.T.A.R.S.",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/97518b4c6b8bcd5a/renderimage_0.png",
+    "trae": [
+      "Chris Redfield",
+      "Jill Valentine"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 4000,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "lote",
+    "nombre": "Lote Supervivientes de Raccoon City",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/078ac08d7e915902/renderimage_0.png",
+    "trae": [
+      "Leon S. Kennedy",
+      "Claire Redfield"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Chris Redfield",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_221_athena_commando_m_relish_8364h/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Claire Redfield",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_fallvalleycharge/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Grace Ashcroft",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_gongfiddle/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Jill Valentine",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_222_athena_commando_f_relish_g6s5t/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 9,
+    "tipo": "skin",
+    "nombre": "Leon S. Kennedy",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_fallvalleyblink/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Arpegio de poder",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_097_athena_commando_f_rockerpunk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Bujía",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_335_athena_commando_f_scrapyard/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 800,
+    "normal": 800,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Dominadora",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_041_athena_commando_f_district/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Eco",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_715_athena_commando_f_twindark/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Etheria",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_091_athena_commando_f_darkelf/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Foco",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_452_athena_commando_f_cyberfu/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-04T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 43,
+    "tipo": "skin",
+    "nombre": "Safari",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_802_athena_commando_f_heartbreaker/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 4400,
+    "sale": "2026-12-30T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 19,
+    "tipo": "lote",
+    "nombre": "Lote Guerreros del páramo",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/7f55ef2ec7afb9ff/renderimage_0.png",
+    "trae": [
+      "Alboroto",
+      "Caótica"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-30T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 19,
+    "tipo": "skin",
+    "nombre": "Alboroto",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_262_athena_commando_m_madcommander/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-30T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 19,
+    "tipo": "skin",
+    "nombre": "Caótica",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_263_athena_commando_f_madcommander/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-29T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 19,
+    "tipo": "skin",
+    "nombre": "Éter",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_410_athena_commando_m_cyberscavenger/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3600,
+    "normal": 7600,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "lote",
+    "nombre": "Lote Deadpool y Wolverine",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/4a8696ce4782a868/renderimage_0.png",
+    "trae": [
+      "Wolverine (a pluma y tinta)",
+      "Deadpool (a pluma y tinta)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "skin",
+    "nombre": "Deadpool (a pluma y tinta)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_driedsilk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "skin",
+    "nombre": "Doom",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_lodge/featured.png",
+    "con_lote": 2400
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "skin",
+    "nombre": "Scarlet Witch",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_399_athena_commando_f_ultralight/featured.png",
+    "con_lote": 1800
+  },
+  {
+    "estreno": false,
+    "precio": 2000,
+    "normal": 2000,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 27,
+    "tipo": "skin",
+    "nombre": "Wolverine (a pluma y tinta)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_olivestomp/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Caramelo",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_303_athena_commando_f_snowfairy/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 38,
+    "tipo": "skin",
+    "nombre": "Ventisca valiente",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_654_athena_commando_f_giftwrap/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2200,
+    "normal": 3200,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 45,
+    "tipo": "lote",
+    "nombre": "Lote Ryu y Chun-Li",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/9d850ad03539d5d7/renderimage_0.png",
+    "trae": [
+      "Ryu",
+      "Chun-Li"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2026-12-31T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 45,
+    "tipo": "skin",
+    "nombre": "Chun-Li",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_024_athena_commando_f_skirmish_qw2bq/featured.png",
+    "con_lote": null
+  }
+]
