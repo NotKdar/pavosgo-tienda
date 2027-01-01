@@ -1,0 +1,327 @@
+[
+  {
+    "estreno": false,
+    "precio": 4500,
+    "normal": 11000,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "lote",
+    "nombre": "Lote Five Nights at Freddy's",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/6fa3331da4923afb/renderimage_0.png",
+    "trae": [
+      "Freddy Fazbear",
+      "Foxy The Pirate",
+      "Chica The Chicken",
+      "Bonnie the Rabbit"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "skin",
+    "nombre": "Bonnie the Rabbit",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_tearerrand/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "skin",
+    "nombre": "Chica The Chicken",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_sushiaware/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1600,
+    "normal": 1600,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "skin",
+    "nombre": "Foxy The Pirate",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_jigsawwaste/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-07T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 1,
+    "tipo": "skin",
+    "nombre": "Freddy Fazbear",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_guardhence/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 28,
+    "tipo": "skin",
+    "nombre": "Hope heroica",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_brightdisk/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 28,
+    "tipo": "skin",
+    "nombre": "Kozaru",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_steelykendama/featured.png",
+    "con_lote": 1600
+  },
+  {
+    "estreno": false,
+    "precio": 1200,
+    "normal": 1200,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2027-01-01T00:00:00+00:00",
+    "seccion": 28,
+    "tipo": "skin",
+    "nombre": "Soldado fiestero",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_920_athena_commando_m_partytrooper/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 3200,
+    "normal": 6600,
+    "sale": "2027-01-03T23:59:59.999000+00:00",
+    "entra": "2026-12-31T00:00:00+00:00",
+    "seccion": 23,
+    "tipo": "lote",
+    "nombre": "Lote Playboi Carti",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/e3e766ea37ac2d72/renderimage_0.png",
+    "trae": [
+      "Playboi Carti",
+      "Carti King Vamp"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-03T23:59:59.999000+00:00",
+    "entra": "2026-12-31T00:00:00+00:00",
+    "seccion": 23,
+    "tipo": "skin",
+    "nombre": "Playboi Carti",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_summitreedgrit/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 4600,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 31,
+    "tipo": "lote",
+    "nombre": "Lote Avengers: Doomsday",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/0c5df76384f88002/renderimage_0.png",
+    "trae": [
+      "Doctor Doom (Avengers: Doomsday)",
+      "Cíclope (Avengers: Doomsday)"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-18T00:00:00+00:00",
+    "seccion": 31,
+    "tipo": "skin",
+    "nombre": "Doctor Doom (Avengers: Doomsday)",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_dashcrumpled/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 4000,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "lote",
+    "nombre": "Lote Supervivientes de Raccoon City",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/078ac08d7e915902/renderimage_0.png",
+    "trae": [
+      "Leon S. Kennedy",
+      "Claire Redfield"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Leon S. Kennedy",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_fallvalleyblink/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 4500,
+    "normal": 10300,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "lote",
+    "nombre": "Lote El señor de los anillos",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/1494abbc10bb645c/renderimage_0.png",
+    "trae": [
+      "Gandalf el Gris",
+      "Sauron",
+      "Aragorn",
+      "Legolas"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "Sauron",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_razorcurate/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2400,
+    "normal": 4900,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-26T00:00:00+00:00",
+    "seccion": 31,
+    "tipo": "lote",
+    "nombre": "Lote Un nuevo día",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/a42123c12d5c2e2d/renderimage_0.png",
+    "trae": [
+      "Spider-Man (Un nuevo día)",
+      "The Punisher"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-26T00:00:00+00:00",
+    "seccion": 31,
+    "tipo": "skin",
+    "nombre": "The Punisher",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_fluidwedge/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Claire Redfield",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_fallvalleycharge/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 2100,
+    "normal": 3000,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "lote",
+    "nombre": "Lote Equipo S.T.A.R.S.",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/97518b4c6b8bcd5a/renderimage_0.png",
+    "trae": [
+      "Chris Redfield",
+      "Jill Valentine"
+    ]
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Jill Valentine",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/cid_a_222_athena_commando_f_relish_g6s5t/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-01T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 31,
+    "tipo": "skin",
+    "nombre": "Doom",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_anglepatch_lodge/featured.png",
+    "con_lote": 2400
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "Aragorn",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_ouchbonus/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-10T23:59:59.999000+00:00",
+    "entra": "2026-12-28T00:00:00+00:00",
+    "seccion": 25,
+    "tipo": "skin",
+    "nombre": "Legolas",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_zoneolive/featured.png",
+    "con_lote": null
+  },
+  {
+    "estreno": false,
+    "precio": 1500,
+    "normal": 1500,
+    "sale": "2027-01-02T23:59:59.999000+00:00",
+    "entra": "2026-12-29T00:00:00+00:00",
+    "seccion": 13,
+    "tipo": "skin",
+    "nombre": "Grace Ashcroft",
+    "imagen": "https://fortnite-api.com/images/cosmetics/br/character_gongfiddle/featured.png",
+    "con_lote": null
+  }
+]
